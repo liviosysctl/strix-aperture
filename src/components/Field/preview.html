@@ -1,0 +1,22 @@
+<!-- @dsCard group="Controls" height=276 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Field — preview</title></head>
+<body style="margin:0;background:var(--background)">
+<div class="ap ap-stage" style="align-items:flex-start">
+  <label class="ap-field" style="width:260px"><input placeholder="Ask GLaDOS" aria-label="Ask GLaDOS"><i data-icon="corner-down-left"></i></label>
+  <label class="ap-field" style="width:260px"><i data-icon="search"></i><input value="backup" aria-label="Search"></label>
+  <label class="ap-field" data-thinking style="width:260px"><input value="When did the last backup run?" aria-label="Ask GLaDOS" readonly></label>
+</div>
+<div class="ap ap-stage" style="padding-top:0">
+  <div class="ap-smoke ap-free" style="width:284px">
+    <div class="ap-who">GLaDOS</div>
+    <p class="ap-voice" style="margin-bottom:12px">Which host do you mean?</p>
+    <label class="ap-field"><input placeholder="A host name" aria-label="Host name"><i data-icon="corner-down-left"></i></label>
+  </div>
+</div>
+<script>
+Aperture.hydrate(document);
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!-- @dsCard group="Room" height=272 width=612 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Plate — preview</title></head>
+<body style="margin:0">
+<div class="ap ap-desk" style="height:272px">
+<div class="ap-plate" style="--x:0;--y:0;--w:3;--h:3">
+  <div class="ap-head"><span class="ap-index">01</span><b>To-dos</b><span class="ap-state">4 open</span></div>
+  <div class="ap-row" data-done><button class="ap-tick" aria-pressed="true" aria-label="Water the plants"></button><span>Water the plants</span></div>
+  <div class="ap-row"><button class="ap-tick" aria-pressed="false" aria-label="Answer the letter"></button><span>Answer the letter</span></div>
+  <div class="ap-row"><button class="ap-tick" aria-pressed="false" aria-label="Renew the library card"></button><span>Renew the library card</span></div>
+  <div class="ap-row"><button class="ap-tick" aria-pressed="false" aria-label="Tidy the desk"></button><span>Tidy the desk</span></div>
+  <div class="ap-row"><button class="ap-tick" aria-pressed="false" aria-label="Back up the phone"></button><span>Back up the phone</span></div>
+  <div class="ap-rule"></div>
+  <div class="ap-row" data-quiet><span>Due this week</span><span class="ap-end ap-code">2</span></div>
+</div>
+<div class="ap-plate" style="--x:3;--y:0;--w:3;--h:2">
+  <div class="ap-head"><span class="ap-index">02</span><b>Today</b><span class="ap-state"><i class="ap-mark" data-tone="accent"></i>Now</span></div>
+  <div class="ap-row" data-now><span class="ap-code">13:00</span><span>Class</span><span class="ap-end">until 16:30</span></div>
+  <div class="ap-row"><span class="ap-code">17:00</span><span>Laundry</span></div>
+  <div class="ap-row"><span class="ap-code">19:30</span><span>Training</span></div>
+</div>
+<div class="ap-plate" style="--x:3;--y:2;--w:1;--h:1"><b class="ap-numeral">17%</b><span class="ap-unit">CPU</span></div>
+<div class="ap-plate" style="--x:4;--y:2;--w:1;--h:1"><b class="ap-numeral">7.4</b><span class="ap-unit">GiB</span></div>
+<div class="ap-plate" style="--x:5;--y:2;--w:1;--h:1"><b class="ap-numeral">62%</b><span class="ap-unit">Disk</span></div>
+<div class="ap-plate" style="--x:6;--y:0;--w:3;--h:3">
+  <div class="ap-head"><span class="ap-index">03</span><b>Facility</b><span class="ap-state"><i class="ap-mark" data-tone="success"></i>Online</span></div>
+  <div class="ap-row"><span class="ap-code">hv-01</span><span class="ap-meter" role="meter" aria-label="hv-01" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17"><i style="--v:17%"></i></span></div>
+  <div class="ap-row"><span class="ap-code">git-01</span><span class="ap-meter" role="meter" aria-label="git-01" aria-valuemin="0" aria-valuemax="100" aria-valuenow="6"><i style="--v:6%"></i></span></div>
+  <div class="ap-row"><span class="ap-code">ci-01</span><span class="ap-meter" role="meter" aria-label="ci-01" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62"><i style="--v:62%"></i></span></div>
+  <div class="ap-row"><span class="ap-code">mon-01</span><span class="ap-meter" role="meter" aria-label="mon-01" aria-valuemin="0" aria-valuemax="100" aria-valuenow="11"><i style="--v:11%"></i></span></div>
+  <div class="ap-row"><span class="ap-code">prx-01</span><span class="ap-meter" role="meter" aria-label="prx-01" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4"><i style="--v:4%"></i></span></div>
+  <div class="ap-rule"></div>
+  <div class="ap-row" data-tone="go"><i class="ap-mark" data-tone="go" data-running></i><span>Building</span><span class="ap-lamps" role="img" aria-label="Step 2 of 4"><i data-s="done"></i><i data-s="now"></i><i></i><i></i></span></div>
+</div>
+<div class="ap-plate ap-single" style="--x:0;--y:3;--w:6;--h:1">
+  <label class="ap-field"><input placeholder="Ask GLaDOS" aria-label="Ask GLaDOS"><i data-icon="corner-down-left"></i></label>
+</div>
+</div>
+<script>
+Aperture.hydrate(document);
+</script>
+</body>
+</html>

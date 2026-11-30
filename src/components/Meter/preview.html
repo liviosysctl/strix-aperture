@@ -1,0 +1,22 @@
+<!-- @dsCard group="Content" height=148 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Meter — preview</title></head>
+<body style="margin:0;background:var(--background)">
+<div class="ap ap-stage" style="align-items:flex-start">
+  <div class="ap-plate ap-free" style="width:192px">
+    <div class="ap-row"><span class="ap-code">hv-01</span><span class="ap-meter" role="meter" aria-label="hv-01" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17"><i style="--v:17%"></i></span></div>
+    <div class="ap-row"><span class="ap-code">git-01</span><span class="ap-meter" role="meter" aria-label="git-01" aria-valuemin="0" aria-valuemax="100" aria-valuenow="6"><i style="--v:6%"></i></span></div>
+    <div class="ap-row"><span class="ap-code">ci-01</span><span class="ap-meter" role="meter" aria-label="ci-01" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62"><i style="--v:62%"></i></span></div>
+    <div class="ap-row"><span class="ap-code">off-01</span><span class="ap-meter" role="meter" aria-label="off-01" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i style="--v:0%"></i></span></div>
+  </div>
+  <div class="ap-plate ap-free" style="width:260px">
+    <div class="ap-row"><span>Disk</span><span class="ap-end ap-code">62% of 500 GiB</span></div>
+    <div class="ap-row"><span class="ap-meter ap-wide" id="disk" role="meter" aria-label="Disk" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62"><i style="--v:62%"></i></span></div>
+  </div>
+</div>
+<script>
+Aperture.hydrate(document);
+</script>
+</body>
+</html>

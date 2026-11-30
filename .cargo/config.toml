@@ -1,0 +1,2 @@
+[alias]
+apertureui = "run --quiet --manifest-path tools/Cargo.toml --"

@@ -1,0 +1,5 @@
+# Where the shell puts its parts while this theme is shown (packages/theme-engine/src/layout.rs
+# in StrixOS): the bar stands at the left, forms are round and Search opens beside the bar.
+bar = "left"
+shape = "round"
+search = "side"

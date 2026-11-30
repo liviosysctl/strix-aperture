@@ -1,0 +1,24 @@
+<!-- @dsCard group="Controls" height=204 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Button — preview</title></head>
+<body style="margin:0;background:var(--background)">
+<div class="ap ap-stage">
+  <button class="ap-btn ap-go">Approve</button>
+  <button class="ap-btn">Deny</button>
+  <button class="ap-btn"><i data-icon="refresh-cw"></i>Check again</button>
+  <button class="ap-btn ap-go" disabled>Approve</button>
+  <button class="ap-btn" disabled>Deny</button>
+</div>
+<div class="ap ap-stage" style="padding-top:0">
+  <div class="ap-smoke ap-free" data-asks>
+    <div class="ap-who">GLaDOS asks for approval</div>
+    <b class="ap-title">Move 214 files</b>
+    <div class="ap-actions"><button class="ap-btn">Leave them</button><button class="ap-btn ap-go">Move files</button></div>
+  </div>
+</div>
+<script>
+Aperture.hydrate(document);
+</script>
+</body>
+</html>

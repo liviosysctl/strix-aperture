@@ -1,0 +1,26 @@
+module Aperture
+singleton Ap 1.0 Ap.qml
+singleton Symbols 1.0 Symbols.qml
+Type 1.0 Type.qml
+Symbol 1.0 Symbol.qml
+Shadow 1.0 Shadow.qml
+Wall 1.0 Wall.qml
+Desk 1.0 Desk.qml
+Plate 1.0 Plate.qml
+Entry 1.0 Entry.qml
+Rule 1.0 Rule.qml
+Pair 1.0 Pair.qml
+Numeral 1.0 Numeral.qml
+Tick 1.0 Tick.qml
+Mark 1.0 Mark.qml
+Meter 1.0 Meter.qml
+Lamps 1.0 Lamps.qml
+Expand 1.0 Expand.qml
+SmokedGlass 1.0 SmokedGlass.qml
+Pill 1.0 Pill.qml
+Field 1.0 Field.qml
+Greeting 1.0 Greeting.qml
+Core 1.0 Core.qml
+Wave 1.0 Wave.qml
+Piece 1.0 Piece.qml
+PieceKey 1.0 PieceKey.qml

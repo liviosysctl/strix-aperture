@@ -1,0 +1,54 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aperture</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--background); color: var(--text); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .art { position: absolute; top: 0; left: 0; }
+  .art svg { display: block; }
+  .tile { rx: var(--radius-lg); }
+  .panel { fill: var(--wall-panel); }
+  .blue { fill: var(--accent); }
+  .orange { fill: var(--go); }
+  .smoke { fill: var(--smoke); }
+  .tint { fill: var(--accent-soft); }
+  .words { position: absolute; left: var(--space-6); bottom: var(--space-6); max-width: 440px; }
+  .name { margin: 0; font-family: var(--font-sans); font-weight: 300; font-variation-settings: "wdth" 88; font-size: 88px; line-height: 0.95; color: var(--text); }
+  .tag { margin: var(--space-2) 0 0 3px; font: 400 13px/18px var(--font-sans); color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 960 288" width="960" height="288">
+<!--
+  blocks      accent on the panel of 3 by 2 cells at the top, smoke on the panel of 3 by 2 under it, go on the panel of 2 by 2 beside that, accent-soft on the panel of 1 by 2: blue is where you are, orange is where you go, smoke is the staff
+  arrangement the wall as wall.json lays it, from x 496, shifted 24 up, so the first row bleeds off the top, the fifth off the bottom and the seventh column off the right; everything right of x 480
+  pattern     tiles cut by the radius tokens, some merged: the wall of mixed panels is the ground of the whole system, so the blocks are four of its panels and the other panels are the pattern, in wall-panel
+  scales      one cell is 68 (cell), a panel leaves 1 (line-hair) free on every side, corners radius-lg; origin at 480 + space-4 and at -space-5
+-->
+<rect class="tile panel" x="497" y="-23" width="134" height="134"/>
+<rect class="tile blue" x="633" y="-23" width="202" height="134"/>
+<rect class="tile panel" x="837" y="-23" width="134" height="66"/>
+<rect class="tile panel" x="837" y="45" width="134" height="66"/>
+<rect class="tile tint" x="497" y="113" width="66" height="134"/>
+<rect class="tile smoke" x="565" y="113" width="202" height="134"/>
+<rect class="tile orange" x="769" y="113" width="134" height="134"/>
+<rect class="tile panel" x="905" y="113" width="134" height="66"/>
+<rect class="tile panel" x="905" y="181" width="134" height="66"/>
+<rect class="tile panel" x="497" y="249" width="202" height="134"/>
+<rect class="tile panel" x="701" y="249" width="134" height="66"/>
+<rect class="tile panel" x="837" y="249" width="202" height="134"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Aperture</h1>
+<p class="tag">A wall, clear plates, a blue and an orange.</p>
+</div>
+</div>
+</body>
+</html>

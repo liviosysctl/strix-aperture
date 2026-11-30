@@ -1,0 +1,290 @@
+/* ApertureUI: every component as plain HTML with ap- classes. Load it after tokens.css, inside an
+   element that carries data-theme="aperture". Colours, radii, sizes, durations and curves are tokens. */
+
+.ap { font-family: var(--font-sans); font-size: 12px; line-height: 20px; font-weight: 400; color: var(--text); -webkit-font-smoothing: antialiased; }
+.ap *, .ap *::before, .ap *::after { box-sizing: border-box; }
+.ap button { font: inherit; color: inherit; margin: 0; }
+
+/* ------------------------------------------------------------------ type */
+/* @type: the build writes one class for each type style of tokens.json here */
+.ap-greeting { white-space: nowrap; }
+.ap-greeting span { display: block; }
+.ap-numeral { display: block; font-variant-numeric: tabular-nums; }
+.ap-unit { display: block; font-size: 11px; line-height: 14px; color: var(--text-muted); }
+
+/* ------------------------------------------------------------------ the desk and its wall */
+.ap-desk { position: relative; overflow: hidden; background: var(--wall-seam); }
+.ap-wall { position: absolute; inset: 0; overflow: hidden; background: var(--wall-seam); }
+.ap-wall b { position: absolute; border-radius: var(--radius-lg); background: linear-gradient(165deg, var(--wall-panel), var(--wall-panel-shade)); box-shadow: inset 0 1px 0 var(--wall-edge), inset 1px 0 0 var(--wall-edge), inset 0 -1px 0 rgb(11 13 16 / 0.06); }
+.ap-wall::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(100% 90% at 50% -15%, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0) 60%), linear-gradient(to bottom, rgb(11 13 16 / 0) 50%, rgb(11 13 16 / 0.1)); }
+.ap-light { position: absolute; top: 0; height: 4px; z-index: 3; border-radius: 0 0 var(--radius-sm) var(--radius-sm); background: var(--wall-edge); box-shadow: 0 0 14px 3px rgb(255 255 255 / 0.95), 0 10px 40px 14px rgb(255 255 255 / 0.45); }
+.ap-dim { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: var(--smoke); opacity: 0; }
+
+/* ------------------------------------------------------------------ plate */
+.ap-plate {
+  position: absolute;
+  left: calc(var(--x) * var(--cell) + var(--plate-gap));
+  top: calc(var(--y) * var(--cell) + var(--plate-gap));
+  width: calc(var(--w) * var(--cell) - 2 * var(--plate-gap));
+  height: calc(var(--h) * var(--cell) - 2 * var(--plate-gap));
+  padding: var(--space-2) var(--space-4);
+  overflow: hidden;
+  border: var(--line-hair) solid var(--wall-edge);
+  border-radius: var(--radius-lg);
+  background-color: rgb(255 255 255 / var(--plate-glass));
+  background-image:
+    radial-gradient(circle at 9px 9px, var(--standoff) 0 1.6px, var(--standoff-ring) 1.7px 3px, transparent 3.4px),
+    radial-gradient(circle at calc(100% - 9px) 9px, var(--standoff) 0 1.6px, var(--standoff-ring) 1.7px 3px, transparent 3.4px),
+    radial-gradient(circle at 9px calc(100% - 9px), var(--standoff) 0 1.6px, var(--standoff-ring) 1.7px 3px, transparent 3.4px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), var(--standoff) 0 1.6px, var(--standoff-ring) 1.7px 3px, transparent 3.4px),
+    linear-gradient(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-plate);
+  transition: left var(--dur-move) var(--ease-in-out), top var(--dur-move) var(--ease-in-out), width var(--dur-move) var(--ease-in-out), height var(--dur-move) var(--ease-in-out), background-color var(--dur-move) var(--ease-in-out), border-color var(--dur-move) var(--ease-in-out);
+}
+/* One cell: a number and its unit, no pins */
+.ap-plate.ap-one { padding: var(--space-2) var(--space-1) 0 var(--space-2); background-image: linear-gradient(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0)); }
+/* One cell high: a field, centred between the pins */
+.ap-plate.ap-single { display: flex; align-items: center; padding: 0 var(--space-5); }
+.ap-plate.ap-single > * { flex: 1; }
+/* Outside a desk, for a window or a preview: the plate takes the size of its content */
+.ap-plate.ap-free { position: relative; left: auto; top: auto; width: auto; height: auto; }
+
+.ap-head { display: flex; align-items: center; gap: var(--space-2); height: 18px; margin-bottom: var(--space-2); }
+.ap-head .ap-index { font-family: var(--font-mono); font-size: 11px; line-height: 16px; color: var(--text-faint); }
+.ap-head b { font-size: 13px; line-height: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-head .ap-state { margin-left: auto; }
+.ap-head > b + .ap-expand { margin-left: auto; }
+
+/* The button that opens a plate, or what a core asks, to the size of a window */
+.ap-expand { position: relative; width: 18px; height: 18px; padding: 0; flex: none; display: inline-flex; align-items: center; justify-content: center; color: var(--text-muted); border: 0; border-radius: var(--radius-sm); background: none; cursor: pointer; transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-instant) var(--ease-out); }
+.ap-expand::before { content: ""; position: absolute; inset: -6px; }
+.ap-expand .ap-icon { width: 12px; height: 12px; stroke-width: 1.75; }
+.ap-expand:hover { color: var(--text); background-color: var(--surface-sunken); }
+.ap-expand:active { transform: scale(0.94); }
+.ap-expand:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.ap-who .ap-expand { position: absolute; top: 10px; right: 10px; color: var(--on-smoke-muted); }
+.ap-who .ap-expand:hover { color: var(--on-smoke); background-color: rgb(from var(--on-smoke) r g b / 0.14); }
+.ap-who .ap-expand:focus-visible { box-shadow: 0 0 0 2px var(--smoke), 0 0 0 4px var(--on-smoke); }
+
+/* An open plate: as large as a window of Hyprland, solid, with the hair line of the focused window */
+.ap-more { display: none; }
+.ap-plate.ap-open, .ap-plate.ap-closing { z-index: 5; }
+.ap-plate.ap-open { left: calc(var(--cell) + var(--plate-gap)); top: var(--plate-gap); width: calc(100% - var(--cell) - 2 * var(--plate-gap)); height: calc(100% - 2 * var(--plate-gap)); display: flex; flex-direction: column; background-color: var(--surface); background-image: none; border-color: var(--border-active); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ap-plate.ap-open > :not(.ap-head):not(.ap-more) { display: none; }
+.ap-plate.ap-open > .ap-more { flex: 1; min-height: 0; display: flex; flex-direction: column; animation: ap-fade var(--dur-base) var(--ease-out) calc(var(--dur-move) / 2) both; }
+.ap-plate.ap-open.ap-closing > .ap-more { opacity: 0; animation: none; transition: opacity var(--dur-fast) var(--ease-in); }
+.ap-plate.ap-closing:not(.ap-open) > :not(.ap-head) { visibility: hidden; }
+.ap-plate.ap-shown > :not(.ap-head) { animation: ap-fade var(--dur-base) var(--ease-out) both; }
+.ap-cols { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(3 * var(--cell)), 1fr)); gap: var(--space-5) var(--space-6); align-content: start; padding-top: var(--space-2); }
+.ap-cols .ap-label { display: block; margin-bottom: var(--space-1); }
+.ap-cols .ap-row > .ap-code:first-child { min-width: calc(var(--cell) - var(--space-2)); }
+.ap-cols .ap-meter.ap-wide + .ap-end { margin-left: 0; min-width: calc(var(--cell) - var(--space-3)); text-align: right; }
+.ap-foot { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-3) 0 var(--space-1); border-top: var(--line-hair) solid var(--border); color: var(--text-muted); }
+.ap-foot .ap-core { margin-right: calc(var(--space-2) - var(--space-3)); }
+
+/* ------------------------------------------------------------------ rows */
+.ap-row { display: flex; align-items: center; gap: var(--space-2); height: 20px; white-space: nowrap; }
+.ap-row > span { overflow: hidden; text-overflow: ellipsis; }
+.ap-row > .ap-code { flex: none; color: var(--text-muted); }
+.ap-row > .ap-end { margin-left: auto; flex: none; font-size: 11px; color: var(--text-muted); }
+.ap-row[data-now] > span { font-weight: 600; }
+.ap-row[data-now] > .ap-code { color: var(--accent-text); }
+.ap-row[data-now] > .ap-end { font-weight: 400; }
+.ap-row > span { transition: color var(--dur-base) var(--ease-out); }
+.ap-row[data-done] > span { color: var(--text-faint); }
+.ap-row[data-quiet] { font-size: 11px; color: var(--text-muted); }
+.ap-row[data-tone="go"] { font-size: 11px; color: var(--go-text); }
+.ap-rule { height: var(--line-hair); margin: 7px 0 var(--space-2); background: var(--border); }
+.ap-pair { display: flex; align-items: baseline; gap: var(--space-2); height: 20px; white-space: nowrap; }
+.ap-pair b { font-weight: 600; }
+.ap-pair i { font-style: normal; color: var(--text-faint); }
+.ap-smoke .ap-pair i { color: var(--on-smoke-muted); }
+
+.ap-tick { width: var(--tick); height: var(--tick); padding: 0; flex: none; display: inline-flex; align-items: center; justify-content: center; border: var(--line-hair) solid var(--border-strong); border-radius: var(--radius-sm); background: transparent; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+.ap-tick::after { content: ""; width: 6px; height: 3.5px; border-left: 1.5px solid var(--surface); border-bottom: 1.5px solid var(--surface); transform: translateY(-1px) rotate(-45deg) scale(0); transition: transform var(--dur-fast) var(--ease-spring); }
+.ap-tick[aria-pressed="true"] { background: var(--line); border-color: var(--line); }
+.ap-tick[aria-pressed="true"]::after { transform: translateY(-1px) rotate(-45deg) scale(1); }
+.ap-tick:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* ------------------------------------------------------------------ state: mark, meter, lamps */
+.ap-state { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; line-height: 14px; color: var(--text-muted); white-space: nowrap; }
+.ap-state[data-tone="go"] { color: var(--go-text); }
+.ap-mark { display: inline-flex; flex: none; width: 7px; height: 12px; color: var(--text-muted); }
+.ap-mark svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ap-mark[data-tone="accent"] { color: var(--accent); }
+.ap-mark[data-tone="success"] { color: var(--success); }
+.ap-mark[data-tone="go"] { color: var(--go-pressed); }
+.ap-mark[data-tone="warning"] { color: var(--warning); }
+.ap-mark[data-tone="error"] { color: var(--error); }
+.ap-mark[data-size="lg"] { width: 10px; height: 16px; }
+.ap-mark ellipse { fill: currentColor; fill-opacity: 0.18; stroke: currentColor; stroke-width: 2.4; transition: fill-opacity var(--dur-fast) var(--ease-out); }
+.ap-mark[data-running] ellipse { fill-opacity: 0; animation: ap-turn var(--dur-turn) linear infinite; }
+@keyframes ap-turn { to { stroke-dashoffset: -8; } }
+
+.ap-meter { display: block; width: 44px; height: var(--line-bold); margin-left: auto; flex: none; overflow: hidden; border-radius: var(--radius-pill); background: var(--surface-sunken); }
+.ap-meter i { display: block; width: var(--v, 0%); height: 100%; border-radius: inherit; background: var(--line); transition: width var(--dur-slow) var(--ease-out); }
+.ap-meter.ap-wide { width: auto; flex: 1; margin-left: 0; }
+
+.ap-lamps { display: inline-flex; gap: 3px; margin-left: auto; flex: none; }
+.ap-lamps i { width: 13px; height: var(--line-bold); border-radius: var(--radius-pill); background: var(--surface-sunken); transition: background-color var(--dur-fast) var(--ease-out); }
+.ap-lamps i[data-s="done"] { background: var(--line); }
+.ap-lamps i[data-s="now"] { background: var(--go-pressed); }
+
+/* ------------------------------------------------------------------ bar */
+.ap-bar { position: absolute; z-index: 1; left: calc((var(--cell) - var(--control)) / 2); top: var(--space-2); bottom: var(--space-2); width: var(--control); display: flex; flex-direction: column; gap: var(--space-2); }
+.ap-gap { flex: 1; }
+.ap-piece { width: var(--control); flex: none; display: flex; flex-direction: column; align-items: center; color: var(--text-muted); border: var(--line-hair) solid var(--wall-edge); border-radius: var(--radius-md); background: linear-gradient(rgb(255 255 255 / 0.9), rgb(255 255 255 / var(--plate-glass))); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: var(--shadow-piece); }
+.ap-piece > * { width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; background: none; border-radius: 7px; }
+.ap-piece > * + * { border-top: var(--line-hair) solid var(--border); border-top-left-radius: 0; border-top-right-radius: 0; }
+.ap-piece > :not(:last-child) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ap-piece > button { cursor: pointer; transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), transform var(--dur-instant) var(--ease-out); }
+.ap-piece > button:hover { color: var(--text); background-color: var(--surface-raised); }
+.ap-piece > button:active { transform: scale(0.94); }
+.ap-piece > button:focus-visible { outline: none; box-shadow: var(--focus-ring); position: relative; }
+.ap-piece.ap-near { margin-top: calc(var(--space-1) - var(--space-2)); }
+.ap-piece > .ap-dots { flex-direction: column; gap: 7px; height: auto; padding: 9px 0; }
+.ap-dots i { width: 5px; height: 5px; border-radius: var(--radius-pill); background: var(--border-strong); transition: height var(--dur-base) var(--ease-in-out), background-color var(--dur-base) var(--ease-in-out); }
+.ap-dots i[data-on] { height: 18px; background: var(--accent); }
+.ap-piece > .ap-clock { display: block; height: auto; padding: 5px 0; font-family: var(--font-mono); font-size: 12px; line-height: 14px; font-weight: 500; color: var(--text); text-align: center; }
+.ap [data-icon] { display: inline-flex; flex: none; }
+.ap-icon { display: block; width: var(--icon); height: var(--icon); fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ------------------------------------------------------------------ greeting */
+.ap-greet { position: absolute; z-index: 1; left: calc(var(--x) * var(--cell) + var(--space-4)); top: calc(var(--y) * var(--cell) + 30px); display: flex; gap: var(--space-4); align-items: flex-start; }
+.ap-greet.ap-free { position: relative; left: auto; top: auto; }
+.ap-date { display: flex; gap: var(--space-2); margin-top: 7px; font-size: 12px; line-height: 16px; color: var(--text-muted); }
+.ap-date .ap-code { color: var(--text-muted); }
+
+/* ------------------------------------------------------------------ smoked glass */
+.ap-smoke { position: absolute; z-index: 4; right: var(--space-3); top: var(--space-3); width: calc(3 * var(--cell) - 2 * var(--plate-gap)); padding: var(--space-3); color: var(--on-smoke); border: var(--line-hair) solid var(--smoke-line); border-radius: var(--radius-lg); background: var(--smoke); background: linear-gradient(rgb(from var(--smoke-top) r g b / var(--smoke-glass)), rgb(from var(--smoke) r g b / var(--smoke-glass))); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), var(--shadow-smoke); }
+.ap-smoke.ap-free { position: relative; right: auto; top: auto; width: auto; }
+.ap-smoke[data-asks] { padding-left: 18px; }
+.ap-smoke[data-asks]::before { content: ""; position: absolute; left: 7px; top: var(--space-3); bottom: var(--space-3); width: 3px; border-radius: var(--radius-pill); background: var(--go); animation: ap-wait var(--dur-loop) var(--ease-in-out) infinite alternate; }
+@keyframes ap-wait { to { opacity: 0.55; } }
+.ap-who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; line-height: 14px; color: var(--on-smoke-muted); }
+.ap-who:has(.ap-expand) { padding-right: var(--space-5); }
+.ap-who .ap-wave { margin-left: var(--space-2); vertical-align: top; }
+.ap-title { display: block; margin-top: 2px; font-size: 13px; line-height: 18px; font-weight: 600; }
+.ap-smoke .ap-code { display: block; color: var(--on-smoke-muted); }
+.ap-smoke .ap-voice { margin: var(--space-2) 0 0; }
+.ap-actions { display: flex; gap: var(--space-3); margin-top: var(--space-3); }
+
+/* ------------------------------------------------------------------ button, field */
+.ap-btn { height: var(--control); padding: 0 var(--space-3); display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; font-size: 12px; font-weight: 500; line-height: 1; color: var(--text); border: var(--line-hair) solid var(--border-strong); border-radius: var(--radius-pill); background: transparent; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), transform var(--dur-instant) var(--ease-out); }
+.ap-btn:hover { background: var(--surface-raised); }
+.ap-btn:active { transform: translateY(1px) scale(0.985); }
+.ap-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.ap-btn:disabled { opacity: var(--dim-disabled); cursor: default; transform: none; }
+.ap-btn.ap-go { font-weight: 600; color: var(--on-go); border-color: var(--go); background: var(--go); }
+.ap-btn.ap-go:hover { border-color: var(--go-hover); background: var(--go-hover); }
+.ap-btn.ap-go:active { border-color: var(--go-pressed); background: var(--go-pressed); }
+.ap-btn.ap-go:disabled { border-color: var(--go); background: var(--go); }
+.ap-smoke .ap-btn:not(.ap-go) { color: var(--on-smoke); border-color: rgb(from var(--on-smoke) r g b / 0.3); }
+.ap-smoke .ap-btn:not(.ap-go):hover { background: rgb(from var(--on-smoke) r g b / 0.1); }
+.ap-smoke .ap-btn:focus-visible { box-shadow: 0 0 0 2px var(--smoke), 0 0 0 4px var(--on-smoke); }
+
+.ap-field { position: relative; height: var(--control); display: flex; align-items: center; gap: var(--space-2); padding: 0 var(--space-3); overflow: hidden; color: var(--text-muted); border: var(--line-hair) solid var(--border-strong); border-radius: var(--radius-md); background: rgb(255 255 255 / 0.55); transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
+.ap-field input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; font: inherit; color: var(--text); }
+.ap-field input::placeholder { color: var(--text-muted); opacity: 1; }
+.ap-field:focus-within { border-color: var(--accent); box-shadow: var(--focus-ring); }
+.ap-field::after { content: ""; position: absolute; left: 0; bottom: 0; width: 33%; height: var(--line-bold); border-radius: var(--radius-pill); background: var(--go-pressed); opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
+.ap-field[data-thinking]::after { opacity: 1; animation: ap-run var(--dur-loop) var(--ease-in-out) infinite; }
+@keyframes ap-run { from { transform: translateX(-100%); } to { transform: translateX(303%); } }
+.ap-smoke .ap-field { color: var(--on-smoke-muted); border-color: rgb(from var(--on-smoke) r g b / 0.3); background: rgb(from var(--smoke) r g b / 0.3); }
+.ap-smoke .ap-field input { color: var(--on-smoke); }
+.ap-smoke .ap-field input::placeholder { color: var(--on-smoke-muted); }
+
+/* ------------------------------------------------------------------ core */
+.ap-core { display: block; flex: none; overflow: visible; --lt: -9.8; --lb: 9.8; --lr: 0deg; --tilt: 0deg; --led: 1; }
+.ap-core * { transform-box: view-box; transform-origin: 24px 24px; }
+.ap-core .t { transform: rotate(var(--tilt)); transition: transform var(--dur-base) var(--ease-spring); }
+.ap-core .sh { fill: var(--core-shell); stroke: var(--core-line); }
+.ap-core .rg { fill: var(--core-shell-2); }
+.ap-core .gl { fill: var(--core-glass); }
+.ap-core .ol { fill: none; stroke: var(--core-line); }
+.ap-core .sc, .ap-core .sm { fill: var(--core-seam); }
+.ap-core .c { fill: var(--c); transition: fill var(--dur-fast) var(--ease-out); }
+.ap-core .cs { fill: none; stroke: var(--c); transition: stroke var(--dur-fast) var(--ease-out); }
+.ap-core .led { transform: scale(var(--led)); transition: transform var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), fill var(--dur-fast) var(--ease-out), stroke var(--dur-fast) var(--ease-out); }
+.ap-core .hi { fill: var(--wall-edge); opacity: 0.45; }
+.ap-core .dots { opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
+.ap-core .lid { transition: transform var(--dur-base) var(--ease-spring); }
+.ap-core .lid rect:first-child { fill: var(--core-shell); }
+.ap-core .lt { transform: rotate(var(--lr)) translateY(calc(var(--lt) * 1px)); }
+.ap-core .lb { transform: translateY(calc(var(--lb) * 1px)); }
+.ap-core[data-state="idle"] .led { animation: ap-breath var(--dur-breath) var(--ease-in-out) infinite; }
+.ap-core[data-state="loading"] .led { opacity: 0.35; }
+.ap-core[data-state="loading"] .dots { opacity: 1; animation: ap-spin var(--dur-turn) linear infinite; }
+.ap-core[data-state="speaking"] .led { animation: ap-swell var(--dur-base) var(--ease-out) infinite alternate; }
+.ap-core[data-state="fault"] { --c: var(--core-fault) !important; --led: 0.62; --lt: -13.5; --lb: 13.5; }
+.ap-core[data-state="fault"] .led { animation: ap-blink var(--dur-base) steps(2, end) 2; }
+.ap-core[data-state="off"] { --lt: 0; --lb: 0; --c: var(--core-off) !important; }
+.ap-core[data-state="off"] .lid { transition: transform var(--dur-slow) var(--ease-in); }
+.ap-core[data-face="sceptical"] { --lt: -3.5; --lr: 9deg; --tilt: -5deg; }
+.ap-core[data-face="pleased"] { --lb: 2.5; --tilt: 6deg; }
+.ap-core[data-face="alarmed"] { --lt: -13.5; --lb: 13.5; --led: 0.62; }
+.ap-core[data-still] .led { animation: none; }
+.ap-core[data-blink] { --lt: 0; --lb: 0; --lr: 0deg; }
+.ap-core[data-blink] .lid { transition: transform var(--dur-instant) linear; }
+@keyframes ap-breath { 50% { opacity: 0.6; } }
+@keyframes ap-swell { to { transform: scale(calc(var(--led) * 1.16)); } }
+@keyframes ap-blink { 50% { opacity: 0.2; } }
+@keyframes ap-spin { to { transform: rotate(360deg); } }
+/* The voice of a core, beside its lens or its name: dots at rest, bars that move while it speaks */
+.ap-wave { display: inline-flex; align-items: center; gap: 2px; height: 14px; flex: none; color: var(--border-strong); }
+.ap-wave i { width: var(--line-bold); height: var(--line-bold); border-radius: var(--radius-pill); background: currentColor; transition: height var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+.ap-wave[data-on] { color: var(--line); }
+.ap-smoke .ap-wave { color: var(--on-smoke-muted); }
+.ap-smoke .ap-wave[data-on] { color: var(--on-smoke); }
+.ap-wave[data-on]:not([data-live]) i { animation: ap-wave var(--dur-slow) var(--ease-in-out) var(--d, 0ms) infinite alternate; }
+.ap-wave i:nth-child(1) { --to: 7px; --d: -120ms; }
+.ap-wave i:nth-child(2) { --to: 13px; --d: -410ms; }
+.ap-wave i:nth-child(3) { --to: 9px; --d: -260ms; }
+.ap-wave i:nth-child(4) { --to: 14px; --d: -60ms; }
+.ap-wave i:nth-child(5) { --to: 6px; --d: -330ms; }
+@keyframes ap-wave { to { height: var(--to); } }
+.ap-cast { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-2); font-size: 11px; line-height: 14px; color: var(--text-muted); text-align: center; }
+.ap-cast b { display: block; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text); }
+
+/* ------------------------------------------------------------------ coming to the desk */
+.ap-enter .ap-dim { animation: ap-dim 800ms steps(12, end) both; }
+.ap-enter .ap-light { animation: ap-flick var(--dur-lights) steps(8, end) both; animation-delay: calc(50ms + var(--i, 0) * var(--stagger-light)); }
+.ap-enter .ap-piece { animation: ap-piece var(--dur-slow) var(--ease-out) both; animation-delay: calc(500ms + var(--i, 0) * var(--stagger-plate)); }
+.ap-enter .ap-greet .ap-core { animation: ap-fade 300ms var(--ease-out) 750ms both; }
+.ap-enter .ap-greet .ap-core .lid { animation: ap-lid 460ms var(--ease-spring) 1050ms both; }
+.ap-enter .ap-greeting span { animation: ap-wipe 500ms linear both; animation-delay: calc(1450ms + var(--i, 0) * 350ms); }
+.ap-enter .ap-date { animation: ap-fade 300ms var(--ease-out) 2200ms both; }
+.ap-enter .ap-plate { animation: ap-rise var(--dur-slow) var(--ease-out) both; animation-delay: calc(1250ms + var(--i, 0) * var(--stagger-plate)); }
+.ap-enter .ap-smoke { animation: ap-slip 500ms var(--ease-spring) 2700ms both; }
+@keyframes ap-dim { 0% { opacity: var(--dim-lights); } 18% { opacity: 0.14; } 30% { opacity: 0.34; } 46% { opacity: 0.08; } 58% { opacity: 0.22; } 100% { opacity: 0; } }
+@keyframes ap-flick { 0% { opacity: 0; } 30% { opacity: 1; } 45% { opacity: 0.15; } 62% { opacity: 1; } 74% { opacity: 0.5; } 100% { opacity: 1; } }
+@keyframes ap-piece { from { opacity: 0; transform: translateX(-40px); } }
+@keyframes ap-fade { from { opacity: 0; } }
+@keyframes ap-lid { from { transform: translateY(0); } }
+@keyframes ap-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ap-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes ap-slip { from { opacity: 0; transform: translateX(44px); } }
+
+/* A plate that arrives or leaves by itself */
+.ap-plate.ap-arrive { animation: ap-rise var(--dur-slow) var(--ease-out) both; }
+.ap-plate.ap-arrive .ap-row, .ap-plate.ap-arrive .ap-rule { animation: ap-row var(--dur-base) var(--ease-out) both; animation-delay: calc(var(--dur-fast) + var(--r, 0) * var(--stagger)); }
+.ap-plate.ap-leave { animation: ap-sink var(--dur-base) var(--ease-in) both; }
+.ap-smoke.ap-leave { animation: ap-slipout var(--dur-slow) var(--ease-in) both; }
+@keyframes ap-row { from { opacity: 0; transform: translateY(6px); } }
+@keyframes ap-sink { to { opacity: 0; transform: translateY(8px); } }
+@keyframes ap-slipout { to { opacity: 0; transform: translateX(44px); } }
+
+/* A plate the assistant writes while you watch: its cells turn from wall to plate one by one */
+.ap-build { position: absolute; z-index: 1; left: calc(var(--x) * var(--cell) + var(--plate-gap)); top: calc(var(--y) * var(--cell) + var(--plate-gap)); width: calc(var(--w) * var(--cell) - 2 * var(--plate-gap)); height: calc(var(--h) * var(--cell) - 2 * var(--plate-gap)); display: grid; grid-template-columns: repeat(var(--w), 1fr); grid-template-rows: repeat(var(--h), 1fr); gap: var(--line-bold); padding: var(--line-bold); border-radius: var(--radius-lg); outline: var(--line-hair) solid var(--go-pressed); perspective: 700px; transition: opacity var(--dur-fast) var(--ease-in); }
+.ap-build i { border-radius: var(--radius-md); background: rgb(255 255 255 / var(--plate-glass)); box-shadow: inset 0 0 0 var(--line-hair) var(--wall-edge); backface-visibility: hidden; animation: ap-turnin var(--dur-move) var(--ease-in-out) both; animation-delay: calc(var(--i, 0) * 200ms); }
+@keyframes ap-turnin { from { transform: rotateX(-178deg); } }
+
+/* ------------------------------------------------------------------ previews */
+.ap-stage { margin: 0; padding: var(--space-5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); background: var(--background); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ap, .ap *, .ap *::before, .ap *::after { animation: none !important; transition: none !important; }
+}
+[data-motion="reduced"] .ap, [data-motion="reduced"] .ap *, [data-motion="reduced"] .ap *::before, [data-motion="reduced"] .ap *::after { animation: none !important; transition: none !important; }

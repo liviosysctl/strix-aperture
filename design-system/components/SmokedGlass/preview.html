@@ -1,0 +1,29 @@
+<!-- @dsCard group="Room" height=204 width=680 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SmokedGlass — preview</title></head>
+<body style="margin:0">
+<div class="ap ap-desk" style="height:204px">
+  <div style="position:relative;z-index:4;display:flex;align-items:flex-start;gap:24px;padding:36px 24px 0">
+    <div class="ap-smoke ap-free" data-asks role="alertdialog" aria-labelledby="ask" style="width:192px">
+      <div class="ap-who">GLaDOS asks for approval<button class="ap-expand" aria-label="Expand" aria-expanded="false"><i data-icon="maximize-2"></i></button></div>
+      <b class="ap-title" id="ask">Deploy to git-01</b>
+      <span class="ap-code">server-base, 3 commits</span>
+      <div class="ap-actions"><button class="ap-btn">Deny</button><button class="ap-btn ap-go">Approve</button></div>
+    </div>
+    <div class="ap-smoke ap-free" role="status" style="width:192px">
+      <div class="ap-who">Backup</div>
+      <b class="ap-title">Last night is stored</b>
+      <span class="ap-code">41 GiB, 02:10 to 02:31</span>
+    </div>
+    <div class="ap-smoke ap-free" role="status" style="width:216px">
+      <div class="ap-who">GLaDOS<span class="ap-wave" data-on role="img" aria-label="Speaking"></span></div>
+      <p class="ap-voice">The build is at step 2 of 4. I will tell you when it is done.</p>
+    </div>
+  </div>
+</div>
+<script>
+Aperture.hydrate(document);
+</script>
+</body>
+</html>
