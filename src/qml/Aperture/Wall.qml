@@ -9,13 +9,38 @@ Item {
 
     readonly property int columns: Math.ceil(width / Ap.cell)
     readonly property int rows: Math.ceil(height / Ap.cell)
-    /// The panels that begin on this wall: the field of Ap.wall, repeated
+    /// The cells that something mounted on the wall takes, each column, row, width and height:
+    /// the wall puts one panel under each, so no seam runs behind a plate
+    property var claims: []
+    /// The panels of this wall: first one under every claim, then the field of Ap.wall, repeated,
+    /// wherever a panel of it is still free, and single rows of cells for what is left
     readonly property var panels: {
         const all = []
+        const taken = new Array(columns * rows).fill(false)
+        const free = (x, y, w, h) => {
+            for (let r = Math.max(0, y); r < Math.min(rows, y + h); r++)
+                for (let c = Math.max(0, x); c < Math.min(columns, x + w); c++)
+                    if (taken[r * columns + c]) return false
+            return true
+        }
+        const take = (x, y, w, h) => {
+            for (let r = Math.max(0, y); r < Math.min(rows, y + h); r++)
+                for (let c = Math.max(0, x); c < Math.min(columns, x + w); c++) taken[r * columns + c] = true
+            all.push([x, y, w, h])
+        }
+        for (const c of claims)
+            if (c[0] < columns && c[1] < rows && free(c[0], c[1], c[2], c[3])) take(c[0], c[1], c[2], c[3])
         for (let top = 0; top < rows; top += Ap.wall.rows)
             for (let left = 0; left < columns; left += Ap.wall.columns)
                 for (const p of Ap.wall.panels)
-                    if (left + p[0] < columns && top + p[1] < rows) all.push([left + p[0], top + p[1], p[2], p[3]])
+                    if (left + p[0] < columns && top + p[1] < rows && free(left + p[0], top + p[1], p[2], p[3])) take(left + p[0], top + p[1], p[2], p[3])
+        for (let r = 0; r < rows; r++)
+            for (let c = 0; c < columns; c++) {
+                if (taken[r * columns + c]) continue
+                let w = 1
+                while (w < 3 && c + w < columns && !taken[r * columns + c + w]) w++
+                take(c, r, w, 1)
+            }
         return all
     }
 

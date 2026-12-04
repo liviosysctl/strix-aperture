@@ -1,5 +1,6 @@
 // What a core says first on Desktop 0: its lens, one or two short lines, and the date. It is the
-// only text that stands directly on the wall. On arrival the lens fades in closed, its lids open,
+// only text that stands directly on the wall, on one long panel of its own. On arrival the lens
+// fades in closed, its lids open,
 // the lines write themselves from the left one after the other, and the date fades in.
 //   Greeting { cellX: 1; lines: ["Good afternoon.", "Three things need you."]; date: "Monday, 30 November"; time: "14:28" }
 import QtQuick
@@ -9,6 +10,9 @@ Item {
 
     property int cellX: 1
     property int cellY: 0
+    /// How many cells of the wall it speaks across: they are one panel, two cells high
+    property int cellW: 8
+    readonly property rect claim: Qt.rect(cellX, cellY, cellW, 2)
     property string persona: "glados"
     /// One or two sentences, each with its full stop
     property var lines: []

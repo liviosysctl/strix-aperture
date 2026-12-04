@@ -8,9 +8,11 @@ Put this folder on the import path (`QML_IMPORT_PATH`, or `qml -I <this folder>`
 |---|---|
 | `Ap` | The tokens as a singleton, in camelCase: `Ap.go`, `Ap.cell`, `Ap.durSlow`, `Ap.easeOut`. A token that begins with `on-` is written `inkOn…` (`Ap.inkOnSmoke`), because QML reads a name that begins with `on` as the handler of a signal. `Ap.reducedMotion` is set by the host. |
 | `Symbols`, `Symbol` | The Lucide symbols in use, each as a path, and one of them drawn |
+| `Pictograms`, `Pictogram`, `PictogramRow` | The pictograms of the system, own drawings, each as a filled path; one on its tile, lit, near or off; the row of them at the foot of a sign |
 | `Type` | Text in one of the type styles: `Type { style: "heading" }` |
-| `Desk`, `Wall` | Desktop 0 as a whole with its arrival, and the wall alone |
-| `Plate` | A clear plate on its cells; with `more` it opens to the size of a window |
+| `Desk`, `Wall` | Desktop 0 as a whole with its arrival, and the wall alone. The wall puts one panel under everything mounted on it, so no seam runs behind a plate |
+| `Plate` | A clear plate on its cells; with `more` it opens to a window, of every cell or of `windowW` by `windowH` cells with the room dimmed behind it |
+| `Sign` | The sign of the facility: a large numeral, the state, a name, rows of measures and the row of pictograms. A wall of signs stands in a window |
 | `Entry`, `Rule`, `Pair`, `Numeral` | What stands on a plate: a row, the one hair line, a label with its value, the number of a plate of one cell |
 | `Tick`, `Mark`, `Meter`, `Lamps` | The tick box, the mark of a state, a share as a line, steps as lamps |
 | `SmokedGlass`, `Pill`, `Field`, `Expand` | What a core slips in, a button, a line to type into, the button that opens a plate |
@@ -40,4 +42,4 @@ Desk {
 }
 ```
 
-`Ap.qml` and `Symbols.qml` are generated from `src/design/tokens.json` and `src/icons/`. Edit those and build again.
+`Ap.qml`, `Symbols.qml` and `Pictograms.qml` are generated from `src/design/tokens.json`, `src/icons/` and `src/pictograms/`. Edit those and build again.

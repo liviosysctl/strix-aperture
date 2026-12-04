@@ -11,6 +11,8 @@ Item {
     height: 11 * Ap.cell + sheet.height
     /// Open the plate with the larger view, for a picture of it
     property bool opened: false
+    /// The pictograms, in the order of the rows on the signs
+    readonly property var networks: ["management", "clients", "development", "media", "aperture", "core", "monitoring", "dmz"]
 
     Desk {
         id: desk
@@ -42,22 +44,45 @@ Item {
         Plate { cellX: 6; cellY: 4; cellW: 1; cellH: 1; turn: 4; Numeral { value: "62%"; unit: "Disk" } }
         Plate {
             id: facility
-            cellX: 7; cellY: 2; cellW: 3; cellH: 3; turn: 5
+            cellX: 7; cellY: 2; cellW: 4; cellH: 3; turn: 5
             index: "03"; title: "Facility"; status: "Online"; tone: "success"
+            note: "Three instances in three networks"
             open: root.opened
-            Entry { code: "hv-01"; Meter { value: 0.17 } }
-            Entry { code: "git-01"; Meter { value: 0.06 } }
-            Entry { code: "ci-01"; Meter { value: 0.62 } }
-            Entry { code: "mon-01"; Meter { value: 0.11 } }
-            Entry { code: "prx-01"; Meter { value: 0.04 } }
+            Item {
+                width: parent.width
+                height: 60
+                Type { id: count; y: 4; style: "figure"; text: "03" }
+                Column {
+                    x: count.width + Ap.space3
+                    anchors.verticalCenter: parent.verticalCenter
+                    Type { style: "label"; text: "instances run" }
+                    Type { style: "caption"; text: "in 3 of 8 networks"; color: Ap.textMuted }
+                }
+            }
+            Entry { running: true; tone: "go"; text: "ci-01 builds"; Lamps { count: 4; step: 2 } }
             Rule {}
-            Entry { running: true; tone: "go"; text: "Building"; Lamps { count: 4; step: 2 } }
-            more: Column {
-                width: 4 * Ap.cell
-                Type { style: "label"; text: "Processor" }
-                Entry { code: "hv-01"; end: "17%"; endCode: true }
-                Entry { code: "ci-01"; end: "62%"; endCode: true }
-                Pair { label: "Checked at"; value: "14:28"; code: true }
+            Item { width: 1; height: 2 }
+            PictogramRow { size: 24; names: root.networks; lit: ["management", "development", "core"] }
+            more: Row {
+                spacing: Ap.space4
+                Sign {
+                    number: 1; total: 3; name: "hv-01"; role: "Runs the others"; status: "Online"; tone: "success"
+                    names: root.networks; lit: ["management"]
+                    Entry { text: "Memory"; end: "7.4 of 32 GiB"; endCode: true; endWidth: 92; Meter { value: 0.23; width: 64 } }
+                    Entry { text: "Processor"; end: "17 %"; endCode: true; endWidth: 92; Meter { value: 0.17; width: 64 } }
+                }
+                Sign {
+                    number: 2; total: 3; name: "ci-01"; role: "Builds and tests"; status: "Building"; tone: "go"; running: true
+                    names: root.networks; lit: ["development"]; near: ["core"]
+                    Entry { text: "Memory"; end: "4.5 of 8 GiB"; endCode: true; endWidth: 92; Meter { value: 0.56; width: 64 } }
+                    Entry { text: "Processor"; end: "62 %"; endCode: true; endWidth: 92; Meter { value: 0.62; width: 64 } }
+                }
+                Sign {
+                    number: 3; total: 3; name: "prx-01"; role: "Way in to every service"; status: "Online"; tone: "success"
+                    names: root.networks; lit: ["core"]; near: ["development", "media", "monitoring"]
+                    Entry { text: "Memory"; end: "0.3 of 1 GiB"; endCode: true; endWidth: 92; Meter { value: 0.3; width: 64 } }
+                    Entry { text: "Processor"; end: "4 %"; endCode: true; endWidth: 92; Meter { value: 0.04; width: 64 } }
+                }
             }
         }
         Plate { cellX: 1; cellY: 5; cellW: 6; cellH: 1; turn: 6; Field { width: parent.width; placeholder: "Ask GLaDOS"; symbol: "corner-down-left" } }
@@ -72,6 +97,7 @@ Item {
         Plate {
             id: details
             origin: glass
+            windowW: 9; windowH: 5
             title: "Deploy to git-01"; status: "Waits for you"; tone: "go"
             more: Column {
                 Pair { label: "Target"; value: "git-01"; code: true }
@@ -111,7 +137,7 @@ Item {
         id: sheet
         y: desk.height
         width: parent.width
-        height: 232
+        height: 274
         color: Ap.background
 
         Row {
@@ -175,6 +201,15 @@ Item {
                 model: ["calendar", "server", "message-square", "shield-check", "git-branch", "thermometer", "maximize-2", "circle-question-mark"]
                 Symbol { required property string modelData; anchors.verticalCenter: parent.verticalCenter; name: modelData }
             }
+        }
+        Row {
+            x: Ap.space5
+            y: 224
+            spacing: Ap.space5
+            PictogramRow { names: root.networks; lit: root.networks }
+            PictogramRow { names: root.networks; near: root.networks }
+            PictogramRow { names: root.networks }
+            Expand { large: true; open: true }
         }
     }
 }

@@ -6,7 +6,10 @@ A plate opened to the size of a window of Hyprland: more to read, or something t
 - A plate that opens in its place: put the larger view in `<div class="ap-more">` on the plate. Opened, the plate grows from its cells to the window, its rows go and `ap-more` fades in; closed, it shrinks back.
 - Smoked glass that opens a window: give the glass `data-opens="id"` and put a hidden plate with that id on the desk (`<div class="ap-plate" id="deploy" hidden role="dialog" aria-labelledby="…">`, its button already saying "Collapse"). Opened, the glass goes and the window grows from its place, carrying the same question and the same buttons; closed without an answer, the glass stands there again.
 - Size: every cell beside the bar, so its edges stand where the edges of the plates stand, like a tiled window. It may also be handed to Hyprland as a real window: listen for the event `ap-expand` on the plate or the glass and cancel it. Both look the same.
-- Material: solid `surface`, no pins, the hair line in `border-active` like every focused window, rounded by `radius-lg`.
+- Material: a solid sheet of `surface` on its four pins, lighter at its head, the hair line in `border-active` like every focused window, rounded by `radius-lg`.
+- The head grows with the window: the running number as a large light numeral, the title large, and in Quickshell one line under it (`note`) on what the window shows.
+- A window that has less to show takes fewer cells, in the middle of the desk, and the room behind it dims; a click into the room closes it. In Quickshell: `windowW` and `windowH` on the plate. The pages for the web open every window to all cells.
+- For things to look after, the window is a wall of signs (see Sign).
 - Inside `ap-more`: an `ap-cols` grid of `section` elements, each with a label (`<b class="ap-label">`) and rows, pairs, meters, lamps, tick boxes or a field; then an `ap-foot` with who asks or when it was checked at the left and the buttons at the right. A tick box that is an option, not a task, carries `data-option`.
 - At most one action in orange, and it is the same one the small view had.
 - One open plate at a time. Escape or the button closes it. `Aperture.expand(el)` and `Aperture.collapse(plate)` do the same from code; the plate sends `ap-collapsed` when it has shrunk back.

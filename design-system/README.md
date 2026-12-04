@@ -56,6 +56,7 @@ In the repository `strix-aperture` the build writes `themes/aperture/theme.toml`
 ## The wall
 
 - The wall is one field of 17 panels, 10 cells wide and 6 high, repeated across the screen (`wall.json` in the repository; the bundle carries it). Its panels are 1 to 3 cells wide and 1 or 2 high and never line up into one long seam.
+- What is mounted on the wall stands on a panel of its own: under every plate, under the greeting and under the bar lies one panel of exactly their cells, and the field fills what is left. No seam runs behind a plate. (In Quickshell; the pages for the web still draw the plain field.)
 - A panel leaves 1px free on every side, so a seam is 2px of `wall-seam`. It is rounded by `radius-lg`, runs from `wall-panel` top left to `wall-panel-shade` bottom right and carries a hair of `wall-edge` on its upper and left edge.
 - Light comes from above: the wall is brightest under the lights and falls off by a tenth towards the floor.
 - Along the top edge sit the lights: bars of light two cells wide, one every three cells. They are the first thing to come on.
@@ -76,10 +77,20 @@ In the repository `strix-aperture` the build writes `themes/aperture/theme.toml`
 
 - A plate that has more to show than fits its cells carries the expand button at the right end of its head; smoked glass carries it at the right end of its first line. A plate whose whole content fits has no button.
 - Opened, it takes every cell beside the bar, like a tiled window, so its edges stand where the edges of the plates stand. The assistant may instead hand it to Hyprland as a real window. Both look the same.
-- An open plate is no glass: solid `surface`, no pins, the hair line in `border-active`, rounded by `radius-lg`.
+- An open plate is no glass: a solid sheet of `surface` on its four pins, lighter at its head, the hair line in `border-active`, rounded by `radius-lg`. Its head grows with it: the running number as a numeral in the style `figure`, the title in the style `banner`, under it one line on what the window shows, and at the right the state and the button that closes it.
+- A window that has less to show takes fewer cells, in the middle of the desk, and the room behind it dims by `dim-lights`; a click into the room closes it. (In Quickshell: `windowW` and `windowH`.)
 - It holds what the small plate has no room for: the numbers behind a state, the steps of what runs, the details of a question, something to set before answering. Its content stands in sections with a label each, and its buttons at the foot, at the right. It never shows the same rows larger.
 - Smoked glass that is opened hands its question to the window: the glass goes, the window carries who asks, the details and the same two buttons. Closed without an answer, the glass stands there again. The one orange fill moves with the question.
 - One open plate at a time. Escape or the same button closes it.
+
+## Signs and pictograms
+
+- Where there are things to look after (instances, services, backups, the phases of a plan), a window shows them as a wall of signs: on each a large light numeral with its total, the state, the name with what it is, a few measures and a row of pictograms at its foot. This is the signage of the facility; a list of rows stays for what is only read.
+- The numeral is the place in a series that stays the same. It is set in `figure`, light and narrow, never coloured.
+- The pictograms are drawings of the system itself, filled and rounded, on tiles. A tile is lit (dark) where the thing applies, near (pale) where it is within reach, and off (the faint drawing alone) where it is neither: three states told apart by form. Every sign of a wall carries the same pictograms in the same order, and a legend says what lit and near mean there.
+- The first set names the networks: management, clients, development, media, aperture, core, monitoring, dmz.
+- On a desk the small form of a sign is a plate: the numeral beside two short lines, the one thing that runs, and the row of pictograms.
+- At most one sign of a wall carries the orange line: the one that runs.
 
 ## Smoked glass
 

@@ -31,6 +31,31 @@ Item {
         if (root.openPlate === plate) root.openPlate = null
     }
 
-    Wall { id: wall; anchors.fill: parent }
-    Item { id: stage; anchors.fill: parent }
+    /// The cells of everything that is mounted on the wall: each stands on a panel of its own
+    readonly property var claims: {
+        // The bar: the first column, from the ceiling to the floor
+        const all = [[0, 0, 1, wall.rows]]
+        for (const item of stage.children) {
+            const c = item.claim
+            if (c && c.width > 0 && c.height > 0) all.push([c.x, c.y, c.width, c.height])
+        }
+        return all
+    }
+
+    Wall { id: wall; anchors.fill: parent; claims: root.claims }
+    Item {
+        id: stage
+        anchors.fill: parent
+
+        // Behind a window that leaves part of the desk in view the room dims; a click there closes it
+        Rectangle {
+            anchors.fill: parent
+            z: 4
+            visible: opacity > 0
+            color: Ap.smoke
+            opacity: root.openPlate && root.openPlate.partial ? Ap.dimLights : 0
+            Behavior on opacity { NumberAnimation { duration: Ap.ms(Ap.durMove); easing.type: Easing.BezierSpline; easing.bezierCurve: Ap.easeInOut } }
+            TapHandler { onTapped: if (root.openPlate) root.openPlate.open = false }
+        }
+    }
 }
