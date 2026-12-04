@@ -123,6 +123,9 @@
   --dur-slow: 360ms;
   --dur-move: 520ms;
   --dur-reveal: 640ms;
+  --dur-flip: 460ms;
+  --dur-resolve: 760ms;
+  --dur-rift: 380ms;
   --dur-lights: 550ms;
   --dur-loop: 1400ms;
   --dur-turn: 4000ms;
@@ -138,6 +141,14 @@
   --smoke-glass: 0.88;
   --dim-lights: 0.42;
   --dim-disabled: 0.4;
+  --reach: 260px;
+  --lift: 5px;
+  --lean: 3px;
+  --give: 5px;
+  --wave: 1.8;
+  --spring: 3.6;
+  --damping: 0.3;
+  --dot: 7px;
   --font-sans: Archivo, ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 }

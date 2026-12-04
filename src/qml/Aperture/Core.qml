@@ -39,6 +39,9 @@ Item {
     implicitWidth: size
     implicitHeight: size
 
+    // On a desk the lens looks at the pointer: its light leans towards it
+    Lift { id: look; kind: "lean"; active: !root.shut && root.mode !== "off" }
+
     // At rest a core blinks every 6 to 12 seconds
     Timer {
         running: root.alive
@@ -88,6 +91,8 @@ Item {
             Item {
                 anchors.fill: parent
                 visible: root.bigLight
+                // As far as the lens lets it: the light stays inside the glass
+                transform: Translate { x: look.dx * 1.4; y: look.dy * 1.4 }
                 Rectangle { anchors.centerIn: parent; width: 23; height: 23; radius: 11.5; color: root.light; opacity: 0.16 }
                 Rectangle {
                     id: bulb

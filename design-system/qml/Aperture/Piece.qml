@@ -14,6 +14,9 @@ Item {
 
     implicitWidth: Ap.control
     implicitHeight: column.height + 2
+    transform: Translate { x: lean.dx; y: lean.dy }
+
+    Lift { id: lean; kind: "lean" }
 
     Shadow { kind: "piece"; radius: Ap.radiusMd }
     Rectangle {

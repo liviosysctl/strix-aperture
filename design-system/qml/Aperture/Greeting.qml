@@ -71,7 +71,7 @@ Item {
                 spacing: Ap.space2
                 opacity: root.part(2200, 300)
                 Type { style: "body"; lineHeight: 16; text: root.date; color: Ap.textMuted }
-                Type { style: "code"; text: root.time; color: Ap.textMuted }
+                Flip { style: "code"; text: root.time; color: Ap.textMuted }
             }
         }
     }

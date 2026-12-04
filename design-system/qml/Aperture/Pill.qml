@@ -24,9 +24,11 @@ Rectangle {
     border.width: Ap.lineHair
     border.color: go ? color : onGlass ? Ap.alpha(Ap.inkOnSmoke, 0.3) : Ap.borderStrong
     Behavior on color { ColorAnimation { duration: Ap.ms(Ap.durFast) } }
-    scale: press.pressed ? 0.985 : 1
+    scale: press.pressed ? 0.96 : 1
     Behavior on scale { NumberAnimation { duration: Ap.ms(Ap.durInstant) } }
-    transform: Translate { y: press.pressed ? 1 : 0 }
+    transform: Translate { x: lean.dx; y: lean.dy + (press.pressed ? 1 : 0) }
+
+    Lift { id: lean; kind: "lean" }
 
     Row {
         id: row

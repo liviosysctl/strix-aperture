@@ -136,6 +136,8 @@ Every motion uses the tokens in `motion.md`, and every moving thing is listed in
 
 - Coming to Desktop 0 is the one large motion: the room is dim, the lights flicker on from left to right, the bar pieces come in, the lens opens, the greeting writes itself, the plates rise in turn, and whatever a core has to ask slips in last.
 - After that everything is small: a row enters, a meter fills, the mark turns, the lens breathes.
+- The desk moves when you move (direct manipulation): plates lift toward the pointer, small things give way, a press sends a wave through the wall, and whatever opens, arrives or goes uses the same parts (lift, wave, dots, flip, rift, zoom), so every motion on the desk belongs to every other.
+- A key of Desktop 0 (Super Alt and a key) shows itself for a moment on a key card at the foot of the desk, and what it names answers from where it stands.
 - When the assistant builds, a plate takes its place on the grid and the others travel aside; nothing jumps.
 - Reduced motion removes movement and flicker; what remains is a fade of at most `dur-fast`.
 

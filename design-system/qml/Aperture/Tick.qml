@@ -18,6 +18,10 @@ Rectangle {
     border.color: checked ? Ap.line : Ap.borderStrong
     Behavior on color { ColorAnimation { duration: Ap.ms(Ap.durFast) } }
     Behavior on border.color { ColorAnimation { duration: Ap.ms(Ap.durFast) } }
+    // It turns over to its other face, as a panel does
+    property real angle: checked ? 180 : 0
+    Behavior on angle { NumberAnimation { duration: Ap.ms(Ap.durFlip); easing.type: Easing.BezierSpline; easing.bezierCurve: Ap.easeInOut } }
+    transform: Scale { origin.x: root.width / 2; xScale: Math.max(0.05, Math.abs(Math.cos(root.angle * Math.PI / 180))) }
 
     Shape {
         anchors.fill: parent

@@ -210,6 +210,7 @@ Item {
             PictogramRow { names: root.networks; near: root.networks }
             PictogramRow { names: root.networks }
             Expand { large: true; open: true }
+            Chord { keys: "Super Alt 3"; text: "Open Facility"; shown: 1 }
         }
     }
 }

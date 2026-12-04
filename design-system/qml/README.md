@@ -18,7 +18,9 @@ Put this folder on the import path (`QML_IMPORT_PATH`, or `qml -I <this folder>`
 | `SmokedGlass`, `Pill`, `Field`, `Expand` | What a core slips in, a button, a line to type into, the button that opens a plate |
 | `Greeting`, `Core`, `Wave` | What a core says first, a core, its voice as a wave |
 | `Piece`, `PieceKey` | A piece of the bar and one part of it |
-| `Shadow` | The shadow under a plate, a bar piece or smoked glass |
+| `Shadow` | The shadow under a plate, a bar piece or smoked glass; it falls further as the plate lifts |
+| `Chord` | The key card: the key that was just pressed, for a moment on the desk (`chord.show("Super Alt 3", "Open a plate")`) |
+| `Lift`, `Dots`, `Flip` | The parts every motion is made of (`motion.md`): following the pointer on the one spring, resolving from dots, turning over like a flap. With `Desk.wave` (a wave from where you acted) and `Desk.delay` (when it reaches an item) they make direct manipulation |
 
 Every file begins with what it is for and an example. `gallery.qml` beside this file shows all of them on one sheet; `cargo apertureui render-qml` draws it and fails on any QML error.
 

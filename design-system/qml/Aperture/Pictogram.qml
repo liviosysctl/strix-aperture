@@ -3,7 +3,8 @@
 // within reach, off (the drawing alone, faint) where it is neither. The same tiles stand in the
 // same order on every sign of a wall, so their columns line up.
 //   Pictogram { name: "development"; lamp: "lit" }
-// Pictograms.paths lists the names.
+// Pictograms.paths lists the names. On a desk it moves out of the way of the pointer and
+// springs back (Lift, give), as the flowers of a field do; `still` keeps it where it is.
 import QtQuick
 import QtQuick.Shapes
 
@@ -14,6 +15,7 @@ Item {
     /// lit, near or off
     property string lamp: "off"
     property int size: Ap.pictogram
+    property bool still: false
 
     readonly property bool lit: lamp === "lit"
     readonly property bool near: lamp === "near"
@@ -23,6 +25,9 @@ Item {
 
     implicitWidth: size
     implicitHeight: size
+    transform: Translate { x: give.dx; y: give.dy }
+
+    Lift { id: give; kind: "give"; active: !root.still }
 
     Rectangle {
         anchors.fill: parent

@@ -16,6 +16,8 @@ Row {
         model: root.count
         Rectangle {
             required property int index
+            transform: Translate { x: give.dx; y: give.dy }
+            Lift { id: give; kind: "give" }
             width: 13
             height: Ap.lineBold
             radius: height / 2

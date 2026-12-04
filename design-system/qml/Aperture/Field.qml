@@ -1,5 +1,5 @@
 // One line to type into, of the height of a control. While the assistant thinks about what was
-// typed, a third of its lower edge runs along it in orange.
+// typed, a third of its lower edge runs along it in orange. take() gives it the keyboard.
 //   Field { placeholder: "Ask GLaDOS"; symbol: "corner-down-left"; onAccepted: text => ask(text) }
 import QtQuick
 
@@ -12,6 +12,14 @@ Rectangle {
     property string symbol
     property bool thinking: false
     signal accepted(string text)
+    /// Escape: the field lets the keyboard go
+    signal dismissed()
+    readonly property bool typing: input.activeFocus
+
+    /// Takes the keyboard, as a key that asks does: typed into without a click
+    function take() { input.forceActiveFocus() }
+    /// Lets the keyboard go without a word
+    function release() { input.focus = false }
 
     implicitHeight: Ap.control
     implicitWidth: 6 * Ap.cell
@@ -31,6 +39,7 @@ Rectangle {
         font { family: Ap.sans; pixelSize: Ap.type.body.size }
         clip: true
         onAccepted: root.accepted(text)
+        Keys.onEscapePressed: { input.focus = false; root.dismissed() }
     }
     Type {
         visible: input.text === ""

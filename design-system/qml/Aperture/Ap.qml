@@ -129,6 +129,9 @@ QtObject {
     readonly property int durSlow: 360
     readonly property int durMove: 520
     readonly property int durReveal: 640
+    readonly property int durFlip: 460
+    readonly property int durResolve: 760
+    readonly property int durRift: 380
     readonly property int durLights: 550
     readonly property int durLoop: 1400
     readonly property int durTurn: 4000
@@ -144,6 +147,14 @@ QtObject {
     readonly property real smokeGlass: 0.88
     readonly property real dimLights: 0.42
     readonly property real dimDisabled: 0.4
+    readonly property real reach: 260
+    readonly property real lift: 5
+    readonly property real lean: 3
+    readonly property real give: 5
+    readonly property real wave: 1.8
+    readonly property real spring: 3.6
+    readonly property real damping: 0.3
+    readonly property real dot: 7
 
     /// The wall: one field of panels, each column, row, width and height in cells
     readonly property var wall: ({"about":"The wall of Desktop 0: one field of panels, 10 cells wide and 6 high, repeated across the screen. Each panel is x, y, width, height in cells.","columns":10,"rows":6,"panels":[[0,0,2,2],[2,0,3,2],[5,0,2,1],[7,0,3,2],[5,1,2,1],[0,2,1,2],[1,2,3,2],[4,2,2,2],[6,2,2,1],[6,3,2,1],[8,2,2,2],[0,4,3,2],[3,4,2,1],[3,5,2,1],[5,4,3,2],[8,4,1,2],[9,4,1,2]]})

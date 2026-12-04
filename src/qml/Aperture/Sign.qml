@@ -6,6 +6,9 @@
 //       Entry { text: "Memory"; end: "4.5 of 8 GiB"; endCode: true; Meter { value: 0.56; width: 96 } } }
 // At most one sign of a wall runs: it carries the orange line. The numeral says the place in a
 // series and is never coloured.
+//
+// It moves as a plate does: it resolves from dots as it rises onto its window, lifts off it
+// under the pointer, and its pictograms give way to the pointer.
 import QtQuick
 
 Item {
@@ -34,10 +37,24 @@ Item {
 
     implicitWidth: 4 * Ap.cell
     implicitHeight: 4 * Ap.cell
-    opacity: shown
-    transform: Translate { y: 10 * (1 - root.shown) }
+    opacity: Math.min(1, shown * 3)
+    transform: Translate { x: lift.dx; y: lift.dy + 10 * (1 - root.shown) }
+    layer.enabled: dots.running
+    layer.effect: dots.effect
 
-    Shadow { kind: "piece"; radius: Ap.radiusLg }
+    Lift { id: lift; kind: "lift"; active: root.shown === 1 }
+    Dots { id: dots }
+    // It resolves as soon as it begins to rise, from its top left, where its numeral stands
+    property bool risen: shown > 0
+    onRisenChanged: if (risen) dots.resolve(0, 0)
+
+    Shadow {
+        kind: "piece"
+        radius: Ap.radiusLg
+        raise: lift.rise
+        opacity: dots.running ? 0 : 1
+        Behavior on opacity { NumberAnimation { duration: Ap.ms(Ap.durBase) } }
+    }
     Rectangle {
         anchors.fill: parent
         radius: Ap.radiusLg
@@ -52,7 +69,7 @@ Item {
         Row {
             id: numeral
             spacing: 5
-            Type { style: "figure"; font.pixelSize: 68; lineHeight: 60; text: root.two(root.number) }
+            Flip { id: figure; style: "figure"; text: root.two(root.number); Component.onCompleted: { face.font.pixelSize = 68; face.lineHeight = 60 } }
             Type { y: 38; visible: root.total > 0; style: "code"; text: "/" + root.two(root.total); color: Ap.textFaint }
         }
         Row {

@@ -5,6 +5,9 @@
 //   SmokedGlass { who: "GLaDOS"; speaking: true; voice: "The build is at step 2 of 4." }
 // A question with details names the plate that holds them as `opens`: the glass then carries the
 // expand button, goes while that window is open and stands there again when it closes.
+//
+// It slips in from the edge and resolves from dots as it comes. When it goes, it folds into a
+// crack of light where the pointer last was and the crack closes (leave()).
 import QtQuick
 
 Item {
@@ -36,29 +39,65 @@ Item {
     width: 3 * Ap.cell - 2 * Ap.plateGap
     height: column.height + 2 * Ap.space3
     visible: !opens || opens.spread === 0
-    opacity: shown
-    transform: Translate { x: 44 * (1 - root.shown) }
+    opacity: Math.min(1, shown * 2)
+    transform: [
+        Scale { origin.x: root.crackX; xScale: 1 - 0.985 * root.rift },
+        Translate { x: lean.dx + 44 * (1 - root.shown); y: lean.dy }
+    ]
+    layer.enabled: dots.running
+    layer.effect: dots.effect
+
+    Lift { id: lean; kind: "lean" }
+    Dots { id: dots }
+    /// Folding into a crack: 0 standing, 1 a line of light
+    property real rift: 0
+    /// Where the crack opens: under the pointer if it is on the glass, else its middle
+    property real crackX: width / 2
 
     /// Slides back out; gone() follows when it has left
     function leave() {
         if (Ap.reducedMotion) {
             root.shown = 0
             root.gone()
-        } else {
-            leaving.restart()
+            return
         }
+        const p = lean.pointer
+        const at = p ? root.mapFromItem(lean.desk, p.x, p.y) : Qt.point(-1, -1)
+        root.crackX = at.x >= 0 && at.x <= width ? at.x : width / 2
+        leaving.restart()
     }
     signal gone()
+    /// Slips in now, as it does when the desk arrives: for glass that comes with news
+    function come() {
+        slipping.stop()
+        leaving.stop()
+        if (Ap.reducedMotion) {
+            rift = 0
+            shown = 1
+        } else {
+            coming.restart()
+        }
+    }
 
     SequentialAnimation {
         id: slipping
         PropertyAction { target: root; property: "shown"; value: 0 }
         PauseAnimation { duration: 2700 }
+        ScriptAction { script: dots.resolve(root.width, 0) }
+        NumberAnimation { target: root; property: "shown"; to: 1; duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: Ap.easeSpring }
+    }
+    SequentialAnimation {
+        id: coming
+        PropertyAction { target: root; property: "rift"; value: 0 }
+        PropertyAction { target: root; property: "shown"; value: 0 }
+        ScriptAction { script: dots.resolve(root.width, 0) }
         NumberAnimation { target: root; property: "shown"; to: 1; duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: Ap.easeSpring }
     }
     SequentialAnimation {
         id: leaving
-        NumberAnimation { target: root; property: "shown"; to: 0; duration: Ap.durSlow; easing.type: Easing.BezierSpline; easing.bezierCurve: Ap.easeIn }
+        NumberAnimation { target: root; property: "rift"; to: 1; duration: Ap.durRift; easing.type: Easing.BezierSpline; easing.bezierCurve: Ap.easeIn }
+        NumberAnimation { target: root; property: "shown"; to: 0; duration: Ap.durFast }
+        PropertyAction { target: root; property: "rift"; value: 0 }
         ScriptAction { script: root.gone() }
     }
     Connections {
@@ -66,7 +105,7 @@ Item {
         function onArriving() { if (!Ap.reducedMotion) slipping.restart() }
     }
 
-    Shadow { kind: "smoke" }
+    Shadow { kind: "smoke"; opacity: (dots.running ? 0 : 1) * (1 - root.rift) }
     Rectangle {
         anchors.fill: parent
         radius: Ap.radiusLg
@@ -127,5 +166,14 @@ Item {
             topPadding: Ap.space3
             spacing: Ap.space3
         }
+    }
+
+    // The crack of light it folds into
+    Rectangle {
+        anchors.fill: parent
+        radius: Ap.radiusLg
+        color: Ap.wallEdge
+        opacity: Math.min(1, root.rift * 1.6)
+        visible: opacity > 0.01
     }
 }

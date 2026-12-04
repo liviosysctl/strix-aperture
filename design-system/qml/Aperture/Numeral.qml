@@ -1,4 +1,4 @@
-// The one number of a plate of one cell, with its unit under it:
+// The one number of a plate of one cell, with its unit under it. A new value turns over (Flip):
 //   Plate { cellW: 1; cellH: 1; Numeral { value: "17%"; unit: "CPU" } }
 import QtQuick
 
@@ -8,6 +8,6 @@ Column {
     property string value
     property string unit
 
-    Type { style: "numeral"; text: root.value }
+    Flip { style: "numeral"; text: root.value }
     Type { style: "caption"; text: root.unit; color: Ap.textMuted }
 }

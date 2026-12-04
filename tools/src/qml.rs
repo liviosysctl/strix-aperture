@@ -92,6 +92,13 @@ pub fn tokens(tokens: &Tokens, wall: &Value) -> Result<String, String> {
     for entry in list(json, "opacity")? {
         let _ = writeln!(s, "    readonly property real {}: {}", camel(text_of(entry, "name")?), text_of(entry, "value")?);
     }
+    // Motion: distances in px and the numbers of the spring and the waves, as plain numbers
+    for entry in list(json, "motion")? {
+        let value = text_of(entry, "value")?;
+        let number = value.trim_end_matches("px");
+        number.parse::<f64>().map_err(|_| format!("motion {value}: no number"))?;
+        let _ = writeln!(s, "    readonly property real {}: {number}", camel(text_of(entry, "name")?));
+    }
     let _ = writeln!(s, "\n    /// The wall: one field of panels, each column, row, width and height in cells\n    readonly property var wall: ({wall})");
     s.push_str("}\n");
     Ok(s)

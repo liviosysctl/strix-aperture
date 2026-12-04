@@ -30,7 +30,7 @@ pub const ANSI: [&str; 16] = [
 ];
 
 /// Every family of tokens besides colour and type, in the order they are written out.
-pub const FAMILIES: [&str; 8] = ["spacing", "radius", "shadow", "line", "size", "duration", "easing", "opacity"];
+pub const FAMILIES: [&str; 9] = ["spacing", "radius", "shadow", "line", "size", "duration", "easing", "opacity", "motion"];
 
 /// src/design/tokens.json, read once.
 pub struct Tokens {
