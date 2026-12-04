@@ -127,8 +127,9 @@ Item {
         radius: width / 2
         color: Ap.go
         SequentialAnimation on opacity {
-            running: root.asks && root.visible && !Ap.reducedMotion
+            running: root.asks && root.visible && !Ap.reducedMotion && !Ap.resting
             loops: Animation.Infinite
+            alwaysRunToEnd: true
             NumberAnimation { to: 0.55; duration: Ap.durLoop; easing.type: Easing.BezierSpline; easing.bezierCurve: Ap.easeInOut }
             NumberAnimation { to: 1; duration: Ap.durLoop; easing.type: Easing.BezierSpline; easing.bezierCurve: Ap.easeInOut }
         }

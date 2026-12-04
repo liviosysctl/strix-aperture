@@ -28,7 +28,7 @@ Item {
     readonly property bool wide: mode === "fault" || face === "alarmed"
     readonly property bool shut: closed || mode === "off" || blinking
     property bool blinking: false
-    readonly property bool alive: mode === "idle" && !still && !closed && visible && !Ap.reducedMotion
+    readonly property bool alive: mode === "idle" && !still && !closed && visible && !Ap.reducedMotion && !Ap.resting
 
     /// How far each lid stands open, from the middle of the lens, on the grid of 48
     property real upper: shut ? 0 : wide ? 13.5 : face === "sceptical" ? 3.5 : 9.8
@@ -42,7 +42,7 @@ Item {
     // On a desk the lens looks at the pointer: its light leans towards it
     Lift { id: look; kind: "lean"; active: !root.shut && root.mode !== "off" }
 
-    // At rest a core blinks every 6 to 12 seconds
+    // While it waits, a core blinks every 6 to 12 seconds
     Timer {
         running: root.alive
         interval: 6000 + Math.random() * 6000
@@ -186,7 +186,8 @@ Item {
         }
     }
 
-    // The light: it breathes at rest, swells while the core speaks, blinks twice on a fault
+    // The light: it breathes while the core waits, swells while it speaks, blinks twice on a fault.
+    // While the desk rests (Ap.resting) it neither breathes nor blinks.
     QtObject {
         id: glow
         /// How bright the light is (0 to 1), and how far it has swelled (0 to 1)
@@ -196,6 +197,8 @@ Item {
     SequentialAnimation {
         running: root.alive
         loops: Animation.Infinite
+        // At rest the breath is let out before the light holds still
+        alwaysRunToEnd: true
         onStopped: glow.level = 1
         NumberAnimation { target: glow; property: "level"; to: 0.6; duration: Ap.durBreath / 2; easing.type: Easing.InOutSine }
         NumberAnimation { target: glow; property: "level"; to: 1; duration: Ap.durBreath / 2; easing.type: Easing.InOutSine }

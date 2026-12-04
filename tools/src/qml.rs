@@ -47,6 +47,7 @@ pub fn tokens(tokens: &Tokens, wall: &Value) -> Result<String, String> {
         "// The tokens of ApertureUI for QML: Ap.go, Ap.cell, Ap.durSlow. A token that begins with on- is\n// written inkOn…: Ap.inkOnSmoke. {GENERATED}\npragma Singleton\nimport QtQuick\n\nQtObject {{\n"
     );
     s.push_str("    /// Motion is reduced. The host sets it: in the shell of Strix it follows Theme.reducedMotion.\n    property bool reducedMotion: false\n");
+    s.push_str("    /// Nobody has touched the desk for a while: what moves on its own (the breath of a core, a\n    /// running mark, the asking line) ends its round and holds still. Each still frame is one the\n    /// screen does not draw. The host sets it: in the shell of Strix some seconds after the last\n    /// movement of the pointer or key on Desktop 0.\n    property bool resting: false\n");
     s.push_str("    /// A duration, or none with reduced motion\n    function ms(duration) { return reducedMotion ? 1 : duration }\n");
     s.push_str("    /// A colour at another opacity\n    function alpha(colour, opacity) { return Qt.rgba(colour.r, colour.g, colour.b, opacity) }\n");
     s.push_str("    /// The desk an item stands on, or null\n    function deskOf(item) {\n        for (let up = item ? item.parent : null; up; up = up.parent) if (up.apDesk === true) return up\n        return null\n    }\n\n");

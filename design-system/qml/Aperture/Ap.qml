@@ -6,6 +6,11 @@ import QtQuick
 QtObject {
     /// Motion is reduced. The host sets it: in the shell of Strix it follows Theme.reducedMotion.
     property bool reducedMotion: false
+    /// Nobody has touched the desk for a while: what moves on its own (the breath of a core, a
+    /// running mark, the asking line) ends its round and holds still. Each still frame is one the
+    /// screen does not draw. The host sets it: in the shell of Strix some seconds after the last
+    /// movement of the pointer or key on Desktop 0.
+    property bool resting: false
     /// A duration, or none with reduced motion
     function ms(duration) { return reducedMotion ? 1 : duration }
     /// A colour at another opacity

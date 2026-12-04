@@ -22,11 +22,13 @@ Item {
     /// How far the segments have travelled, in turns
     property real turned: 0
     NumberAnimation on turned {
-        running: root.running && root.visible && !Ap.reducedMotion
+        running: root.running && root.visible && !Ap.reducedMotion && !Ap.resting
         from: 0
         to: 1
         duration: Ap.durTurn
         loops: Animation.Infinite
+        // At rest the segments finish their round and stand where they began
+        alwaysRunToEnd: true
     }
 
     // The oval on a grid of 12 by 20. Its segments are equally long, so their angles are not

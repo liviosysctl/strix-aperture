@@ -62,6 +62,8 @@ A press is a wave too: it starts at the key or the point you pressed, and what i
 
 What it costs: the dots are a shader on the graphics card (`dots.frag`, compiled to `dots.frag.qsb` with `qsb --qt6`), so nothing is painted for them beforehand. The desk hands the pointer on once a frame, however often the mouse reports. The wall is drawn into a picture of its own and only again when a panel on it moves, so a lamp or a lens moving on a plate costs that plate, not the wall.
 
+A screen that shows something moving is drawn again every frame, all of it: a breathing lens is a whole desk sixty times a second. So what moves on its own, the breath and the blink of a core, a running mark, the asking line of smoked glass, does so only while someone uses the desk. When the host sets `Ap.resting` (the shell of Strix does some seconds after the last movement of the pointer or key), each ends its round and holds still, and the screen is not drawn again until something answers a person. What answers the pointer, a key or the assistant itself (speaking, thinking, a lens that loads) is not held.
+
 ## Rules
 
 - Arriving is slower than leaving. Leaving is the same motion in reverse, one duration step faster, with `ease-in`.
