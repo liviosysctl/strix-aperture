@@ -60,6 +60,8 @@ The desk knows where the pointer is and where you last acted. Every motion on it
 
 A press is a wave too: it starts at the key or the point you pressed, and what is named by it (the plate of a key, the field of the question) rises for a moment as under the pointer.
 
+What it costs: the dots are a shader on the graphics card (`dots.frag`, compiled to `dots.frag.qsb` with `qsb --qt6`), so nothing is painted for them beforehand. The desk hands the pointer on once a frame, however often the mouse reports. The wall is drawn into a picture of its own and only again when a panel on it moves, so a lamp or a lens moving on a plate costs that plate, not the wall.
+
 ## Rules
 
 - Arriving is slower than leaving. Leaving is the same motion in reverse, one duration step faster, with `ease-in`.

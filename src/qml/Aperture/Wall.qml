@@ -76,6 +76,9 @@ Item {
     }
 
     clip: true
+    // The wall is drawn once into a picture of its own and only again when a panel moves: a lamp
+    // or a lens that moves on the desk then costs one picture, not every panel again
+    layer.enabled: true
 
     Rectangle { anchors.fill: parent; color: Ap.wallSeam }
 

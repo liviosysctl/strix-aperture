@@ -1,11 +1,10 @@
 // Something resolving from dots: a field of dots, each brightest in its middle, that grows from
-// where you acted until the dots close into the thing itself. It is the mask of its parent's
-// layer while it runs:
+// where you acted until the dots close into the thing itself. It is the effect of its parent's
+// layer while it runs, a shader on the graphics card (dots.frag):
 //   Plate { layer.enabled: dots.running; layer.effect: dots.effect; Dots { id: dots } }
 //   dots.resolve(x, y)    from x, y in the parent, or from its middle without them
 // The dots nearest the origin come first. With reduced motion the thing is simply there.
 import QtQuick
-import QtQuick.Effects
 
 Item {
     id: root
@@ -22,19 +21,20 @@ Item {
         if (Ap.reducedMotion || width < 2 || height < 2) return
         originX = x === undefined ? width / 2 : x
         originY = y === undefined ? height / 2 : y
-        field.requestPaint()
         progress = 0
         grow.restart()
     }
     function hide() { if (!Ap.reducedMotion) progress = 0 }
 
+    // The resolve runs on the graphics card (dots.frag): nothing is painted for it beforehand
     readonly property Component effect: Component {
-        MultiEffect {
-            maskEnabled: true
-            maskSource: field
-            maskThresholdMin: 1 - root.progress
-            maskSpreadAtMin: 0.12
-            brightness: root.glow
+        ShaderEffect {
+            readonly property real progress: root.progress
+            readonly property real pitch: Ap.dot
+            readonly property real glow: root.glow
+            readonly property point origin: Qt.point(root.originX, root.originY)
+            readonly property size size: Qt.size(Math.max(1, root.width), Math.max(1, root.height))
+            fragmentShader: Qt.resolvedUrl("dots.frag.qsb")
         }
     }
 
@@ -49,34 +49,5 @@ Item {
         duration: Ap.ms(Ap.durResolve)
         easing.type: Easing.BezierSpline
         easing.bezierCurve: Ap.easeOut
-    }
-
-    Canvas {
-        id: field
-        anchors.fill: parent
-        visible: false
-        layer.enabled: true
-        renderTarget: Canvas.Image
-        // Painted for a resolve only: a plate that grows into a window changes its size every
-        // frame, and a field of dots for each would hold up the whole desk
-        onWidthChanged: if (root.running) requestPaint()
-        onHeightChanged: if (root.running) requestPaint()
-        onPaint: {
-            const g = getContext("2d")
-            g.clearRect(0, 0, width, height)
-            const pitch = Ap.dot
-            const far = Math.max(1, Math.hypot(Math.max(root.originX, width - root.originX), Math.max(root.originY, height - root.originY)))
-            for (let y = pitch / 2; y < height + pitch; y += pitch) {
-                for (let x = pitch / 2; x < width + pitch; x += pitch) {
-                    // Nearer dots are brighter, so they cross the threshold first
-                    const near = 1 - 0.7 * Math.hypot(x - root.originX, y - root.originY) / far
-                    const dot = g.createRadialGradient(x, y, 0, x, y, pitch * 0.72)
-                    dot.addColorStop(0, Qt.rgba(1, 1, 1, near))
-                    dot.addColorStop(1, Qt.rgba(1, 1, 1, 0))
-                    g.fillStyle = dot
-                    g.fillRect(x - pitch, y - pitch, 2 * pitch, 2 * pitch)
-                }
-            }
-        }
     }
 }
