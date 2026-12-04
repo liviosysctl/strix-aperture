@@ -15,6 +15,8 @@
 .ap-caption { font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 400; font-variation-settings: "wdth" 100; }
 .ap-code { font-family: var(--font-mono); font-size: 11px; line-height: 16px; font-weight: 400; }
 .ap-clock { font-family: var(--font-mono); font-size: 12px; line-height: 14px; font-weight: 500; }
+.ap-figure { font-family: var(--font-sans); font-size: 54px; line-height: 48px; font-weight: 300; font-variation-settings: "wdth" 62; }
+.ap-banner { font-family: var(--font-sans); font-size: 22px; line-height: 28px; font-weight: 500; font-variation-settings: "wdth" 88; }
 .ap-greeting { white-space: nowrap; }
 .ap-greeting span { display: block; }
 .ap-numeral { display: block; font-variant-numeric: tabular-nums; }
@@ -76,11 +78,24 @@
 .ap-who .ap-expand:hover { color: var(--on-smoke); background-color: rgb(from var(--on-smoke) r g b / 0.14); }
 .ap-who .ap-expand:focus-visible { box-shadow: 0 0 0 2px var(--smoke), 0 0 0 4px var(--on-smoke); }
 
-/* An open plate: as large as a window of Hyprland, solid, with the hair line of the focused window */
+/* An open plate: as large as a window of Hyprland, a solid sheet on its pins with the hair line of the focused window */
 .ap-more { display: none; }
 .ap-plate.ap-open, .ap-plate.ap-closing { z-index: 5; }
-.ap-plate.ap-open { left: calc(var(--cell) + var(--plate-gap)); top: var(--plate-gap); width: calc(100% - var(--cell) - 2 * var(--plate-gap)); height: calc(100% - 2 * var(--plate-gap)); display: flex; flex-direction: column; background-color: var(--surface); background-image: none; border-color: var(--border-active); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ap-plate.ap-open { left: calc(var(--cell) + var(--plate-gap)); top: var(--plate-gap); width: calc(100% - var(--cell) - 2 * var(--plate-gap)); height: calc(100% - 2 * var(--plate-gap)); display: flex; flex-direction: column; background-color: var(--surface); border-color: var(--border-active); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .ap-plate.ap-open > :not(.ap-head):not(.ap-more) { display: none; }
+/* The head of a window: the running number as the numeral of a sign, the title large */
+.ap-plate.ap-open { padding: var(--space-4) var(--space-5) var(--space-5); background-image:
+    radial-gradient(circle at 9px 9px, var(--standoff) 0 1.6px, var(--standoff-ring) 1.7px 3px, transparent 3.4px),
+    radial-gradient(circle at calc(100% - 9px) 9px, var(--standoff) 0 1.6px, var(--standoff-ring) 1.7px 3px, transparent 3.4px),
+    radial-gradient(circle at 9px calc(100% - 9px), var(--standoff) 0 1.6px, var(--standoff-ring) 1.7px 3px, transparent 3.4px),
+    radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), var(--standoff) 0 1.6px, var(--standoff-ring) 1.7px 3px, transparent 3.4px),
+    linear-gradient(var(--surface-raised), rgb(255 255 255 / 0) calc(2 * var(--cell))); }
+.ap-plate.ap-open > .ap-head { height: 56px; gap: var(--space-4); margin-bottom: var(--space-5); padding-bottom: var(--space-3); box-sizing: content-box; border-bottom: var(--line-hair) solid var(--border); }
+.ap-plate.ap-open > .ap-head .ap-index { font-family: var(--font-sans); font-size: 54px; line-height: 48px; font-weight: 300; font-stretch: 62%; font-variant-numeric: tabular-nums; color: var(--text); }
+.ap-plate.ap-open > .ap-head b { font-size: 22px; line-height: 28px; font-weight: 500; font-stretch: 88%; }
+.ap-plate.ap-open > .ap-head .ap-state { font-size: 12px; }
+.ap-plate.ap-open > .ap-head .ap-expand { width: var(--control); height: var(--control); border-radius: var(--radius-md); }
+.ap-plate.ap-open > .ap-head .ap-expand .ap-icon { width: var(--icon); height: var(--icon); }
 .ap-plate.ap-open > .ap-more { flex: 1; min-height: 0; display: flex; flex-direction: column; animation: ap-fade var(--dur-base) var(--ease-out) calc(var(--dur-move) / 2) both; }
 .ap-plate.ap-open.ap-closing > .ap-more { opacity: 0; animation: none; transition: opacity var(--dur-fast) var(--ease-in); }
 .ap-plate.ap-closing:not(.ap-open) > :not(.ap-head) { visibility: hidden; }
@@ -91,6 +106,29 @@
 .ap-cols .ap-meter.ap-wide + .ap-end { margin-left: 0; min-width: calc(var(--cell) - var(--space-3)); text-align: right; }
 .ap-foot { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-3); padding: var(--space-3) 0 var(--space-1); border-top: var(--line-hair) solid var(--border); color: var(--text-muted); }
 .ap-foot .ap-core { margin-right: calc(var(--space-2) - var(--space-3)); }
+
+/* ------------------------------------------------------------------ pictograms, signs */
+/* Three states, told apart by form: lit (a dark tile), near (a pale tile), off (the drawing alone, faint) */
+.ap-pictogram { --size: var(--pictogram); flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--size); height: var(--size); border-radius: calc(var(--size) * 0.27); color: rgb(from var(--border-strong) r g b / 0.55); transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out); }
+.ap-pictogram svg { width: 62.5%; height: 62.5%; fill: currentColor; }
+.ap-pictogram[data-lamp="lit"] { background: var(--line); color: var(--surface-raised); }
+.ap-pictogram[data-lamp="near"] { background: var(--surface-sunken); color: var(--line); }
+.ap-pictograms { display: flex; gap: max(3px, calc(var(--pictogram) * 0.17)); margin: 0; padding: 0; list-style: none; }
+
+.ap-signs { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(4 * var(--cell)), 1fr)); gap: var(--space-4); }
+.ap-sign { display: flex; flex-direction: column; min-height: calc(4 * var(--cell)); padding: var(--space-4); border: var(--line-hair) solid var(--border); border-radius: var(--radius-lg); background: var(--surface-raised); box-shadow: var(--shadow-piece); }
+/* The one sign of a wall that runs: a line narrower inside, so nothing on it moves */
+.ap-sign[data-running] { padding: calc(var(--space-4) - var(--line-hair)); border: var(--line-bold) solid var(--go); }
+.ap-sign-top { display: flex; align-items: flex-start; }
+.ap-sign-number { font-size: 68px; line-height: 60px; font-weight: 300; font-stretch: 62%; font-variant-numeric: tabular-nums; }
+.ap-sign-total { margin: 38px 0 0 5px; font-family: var(--font-mono); font-size: 11px; line-height: 16px; color: var(--text-faint); }
+.ap-sign-top .ap-state { margin: 2px 0 0 auto; }
+.ap-sign-name { margin-top: var(--space-4); font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: 500; }
+.ap-sign-role { margin-bottom: var(--space-3); line-height: 16px; color: var(--text-muted); }
+.ap-sign .ap-row > span:first-child { flex: none; }
+.ap-sign .ap-row > .ap-meter { flex: 1 1 0; min-width: var(--space-6); max-width: calc(var(--cell) + var(--space-5)); }
+.ap-sign .ap-row > .ap-end { margin-left: 0; min-width: 92px; text-align: right; }
+.ap-sign .ap-pictograms { margin-top: auto; padding-top: var(--space-4); }
 
 /* ------------------------------------------------------------------ rows */
 .ap-row { display: flex; align-items: center; gap: var(--space-2); height: 20px; white-space: nowrap; }

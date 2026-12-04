@@ -32,9 +32,10 @@ pub fn build(root: &Path, tokens: &Tokens, artifact: Option<&Path>) -> Result<()
     }
 
     let components = out.join("components");
-    let icons = icons(&src)?;
+    let icons = drawings(&src, "icons")?;
+    let pictograms = pictograms(&src)?;
     let wall: Value = serde_json::from_str(&read(&src.join("design/wall.json"))?).map_err(|e| format!("src/design/wall.json: {e}"))?;
-    let script = bundle_js(&src, &icons, &wall)?;
+    let script = bundle_js(&src, &icons, &pictograms, &wall)?;
     write(&components.join("bundle.css"), &bundle_css(&src, tokens)?)?;
     write(&components.join("bundle.js"), &script)?;
     copy(&src.join("components/index.d.ts"), &components.join("index.d.ts"))?;
@@ -75,6 +76,7 @@ pub fn build(root: &Path, tokens: &Tokens, artifact: Option<&Path>) -> Result<()
     }
     write(&module.join("Ap.qml"), &crate::qml::tokens(tokens, &wall)?)?;
     write(&module.join("Symbols.qml"), &crate::qml::symbols(&icons)?)?;
+    write(&module.join("Pictograms.qml"), &crate::qml::pictograms(&pictograms))?;
     copy(&src.join("icons/LICENSE"), &module.join("LICENSE-Lucide.txt"))?;
     for name in ["gallery.qml", "README.md"] {
         copy(&src.join("qml").join(name), &out.join("qml").join(name))?;
@@ -276,21 +278,31 @@ fn bundle_css(src: &Path, tokens: &Tokens) -> Result<String, String> {
     Ok(sheet.replace(TYPE_MARK, classes.trim_end()))
 }
 
-/// The symbols of src/icons/: what each one draws, by its name.
-fn icons(src: &Path) -> Result<BTreeMap<String, String>, String> {
-    let mut icons = BTreeMap::new();
-    for name in sorted(&src.join("icons"))? {
+/// The drawings of a folder of src/ (icons, pictograms): what each one draws, by its name.
+fn drawings(src: &Path, folder: &str) -> Result<BTreeMap<String, String>, String> {
+    let mut drawings = BTreeMap::new();
+    for name in sorted(&src.join(folder))? {
         if let Some(stem) = name.strip_suffix(".svg") {
-            icons.insert(stem.to_string(), drawing(&read(&src.join("icons").join(&name))?).ok_or(format!("src/icons/{name}: no svg"))?);
+            drawings.insert(stem.to_string(), drawing(&read(&src.join(folder).join(&name))?).ok_or(format!("src/{folder}/{name}: no svg"))?);
         }
     }
-    Ok(icons)
+    Ok(drawings)
 }
 
-/// bundle.js with the symbols and the wall written in.
-fn bundle_js(src: &Path, icons: &BTreeMap<String, String>, wall: &Value) -> Result<String, String> {
-    let script =
-        read(&src.join("bundle.js"))?.replace("__ICONS__", &serde_json::to_string(icons).map_err(|e| e.to_string())?).replace("__WALL__", &wall.to_string());
+/// The pictograms of src/pictograms/, each as the one filled path it is drawn with.
+fn pictograms(src: &Path) -> Result<BTreeMap<String, String>, String> {
+    let mut paths = BTreeMap::new();
+    for (name, drawing) in drawings(src, "pictograms")? {
+        let path = crate::qml::path(&drawing).map_err(|e| format!("src/pictograms/{name}.svg: {e}"))?;
+        paths.insert(name, path);
+    }
+    Ok(paths)
+}
+
+/// bundle.js with the symbols, the pictograms and the wall written in.
+fn bundle_js(src: &Path, icons: &BTreeMap<String, String>, pictograms: &BTreeMap<String, String>, wall: &Value) -> Result<String, String> {
+    let json = |map: &BTreeMap<String, String>| serde_json::to_string(map).map_err(|e| e.to_string());
+    let script = read(&src.join("bundle.js"))?.replace("__ICONS__", &json(icons)?).replace("__PICTOGRAMS__", &json(pictograms)?).replace("__WALL__", &wall.to_string());
     // A page may put the script inline, where either of these would end or escape its element
     for bad in ["</script", "<!--"] {
         if script.to_lowercase().contains(bad) {

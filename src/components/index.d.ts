@@ -12,12 +12,16 @@ export interface CoreOptions { state?: CoreState; face?: CoreFace; size?: number
 export interface Cells { x: number; y: number; w: number; h: number }
 
 export interface ApertureApi {
-  /** Wires every component inside root: desks and walls, symbols, marks, cores, waves, plates, tick boxes, expand buttons. Safe to call again. */
+  /** Wires every component inside root: desks and walls, symbols, pictograms, marks, cores, waves, plates, tick boxes, expand buttons. Safe to call again. */
   hydrate(root?: ParentNode): void;
   /** Names of the bundled symbols (Lucide). */
   icons: string[];
   /** SVG markup for one symbol (24px grid, 1.25 stroke, currentColor). */
   icon(name: string): string;
+  /** Names of the pictograms (own drawings). */
+  pictograms: string[];
+  /** SVG markup for one pictogram (24px grid, one filled path, currentColor). */
+  pictogram(name: string): string;
   /** SVG markup of the oval of a state; its colour and its turning come from the ap-mark element around it. */
   mark(): string;
   /** The staff, in order. The colour of a core is the token core-<id>. */

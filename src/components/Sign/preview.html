@@ -1,0 +1,35 @@
+<!-- @dsCard group="Content" height=340 width=900 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Sign — preview</title></head>
+<body style="margin:0;background:var(--surface)">
+<div class="ap ap-stage" style="display:block">
+  <div class="ap-signs" id="wall"></div>
+</div>
+<script>
+var networks = ['management', 'clients', 'development', 'media', 'aperture', 'core', 'monitoring', 'dmz'];
+var instances = [
+  { name: 'git-01', role: 'Repositories', net: 'development', near: ['core'], mem: [1.6, 4], cpu: 6 },
+  { name: 'ci-01', role: 'Builds and tests', net: 'development', near: ['core'], mem: [4.5, 8], cpu: 62, builds: true },
+  { name: 'prx-01', role: 'Way in to every service', net: 'core', near: ['development', 'media', 'aperture', 'monitoring'], mem: [0.3, 1], cpu: 4 }
+];
+function two(n) { return n < 10 ? '0' + n : '' + n; }
+function meter(label, share, text) {
+  return '<div class="ap-row"><span>' + label + '</span><span class="ap-meter" role="meter" aria-label="' + label + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + share + '"><i style="--v:' + share + '%"></i></span><span class="ap-end ap-code">' + text + '</span></div>';
+}
+document.getElementById('wall').innerHTML = instances.map(function (i, n) {
+  var share = Math.round(100 * i.mem[0] / i.mem[1]);
+  return '<article class="ap-sign"' + (i.builds ? ' data-running' : '') + ' aria-label="' + i.name + '">' +
+    '<div class="ap-sign-top"><b class="ap-sign-number">' + two(n + 2) + '</b><span class="ap-sign-total">/08</span>' +
+    '<span class="ap-state"' + (i.builds ? ' data-tone="go"' : '') + '><i class="ap-mark" data-tone="' + (i.builds ? 'go' : 'success') + '"' + (i.builds ? ' data-running' : '') + '></i>' + (i.builds ? 'Building' : 'Online') + '</span></div>' +
+    '<div class="ap-sign-name">' + i.name + '</div><div class="ap-sign-role">' + i.role + '</div>' +
+    meter('Memory', share, i.mem[0].toFixed(1) + ' of ' + i.mem[1] + ' GiB') + meter('Processor', i.cpu, i.cpu + ' %') +
+    '<ul class="ap-pictograms">' + networks.map(function (name) {
+      var lamp = name === i.net ? 'lit' : i.near.indexOf(name) >= 0 ? 'near' : '';
+      return '<li class="ap-pictogram" data-pictogram="' + name + '"' + (lamp ? ' data-lamp="' + lamp + '"' : '') + ' role="img" aria-label="' + name + (lamp ? ', ' + lamp : '') + '"></li>';
+    }).join('') + '</ul></article>';
+}).join('');
+Aperture.hydrate(document);
+</script>
+</body>
+</html>

@@ -6,7 +6,7 @@ import QtQuick
 Text {
     id: root
 
-    /// greeting, voice, numeral, heading, body, label, caption, code or clock
+    /// greeting, voice, numeral, heading, body, label, caption, code, clock, figure or banner
     property string style: "body"
     readonly property var face: Ap.type[style] || Ap.type.body
 

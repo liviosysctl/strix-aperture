@@ -110,6 +110,19 @@ pub fn symbols(icons: &BTreeMap<String, String>) -> Result<String, String> {
     Ok(s)
 }
 
+/// Pictograms.qml: every pictogram as one filled path on its grid of 24.
+pub fn pictograms(paths: &BTreeMap<String, String>) -> String {
+    let mut s = format!(
+        "// The pictograms of ApertureUI, own drawings, each as one filled path on a grid of 24 by 24.\n// {GENERATED}\npragma Singleton\nimport QtQuick\n\nQtObject {{\n    readonly property var paths: ({{\n"
+    );
+    let last = paths.len().saturating_sub(1);
+    for (n, (name, path)) in paths.iter().enumerate() {
+        let _ = writeln!(s, "        \"{name}\": \"{path}\"{}", if n < last { "," } else { "" });
+    }
+    s.push_str("    })\n\n    function path(name) { return paths[name] || \"\" }\n}\n");
+    s
+}
+
 /// A number as short as SVG writes one.
 fn short(n: f64) -> String {
     let text = format!("{n:.3}");
@@ -145,7 +158,7 @@ fn from_its_start(d: &str) -> String {
 
 /// The elements of a drawing as one path: circles, ellipses, lines, rectangles and point lists
 /// become the same strokes.
-fn path(drawing: &str) -> Result<String, String> {
+pub fn path(drawing: &str) -> Result<String, String> {
     let mut parts = Vec::new();
     for element in drawing.split('<').filter(|e| !e.trim().is_empty()) {
         let element = element.trim().trim_end_matches('>').trim_end_matches('/').trim();

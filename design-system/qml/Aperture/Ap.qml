@@ -96,7 +96,9 @@ QtObject {
         label: { family: "Archivo", size: 12, line: 20, weight: 600, width: 100 },
         caption: { family: "Archivo", size: 11, line: 14, weight: 400, width: 100 },
         code: { family: "IBM Plex Mono", size: 11, line: 16, weight: 400, width: 100 },
-        clock: { family: "IBM Plex Mono", size: 12, line: 14, weight: 500, width: 100 }
+        clock: { family: "IBM Plex Mono", size: 12, line: 14, weight: 500, width: 100 },
+        figure: { family: "Archivo", size: 54, line: 48, weight: 300, width: 62 },
+        banner: { family: "Archivo", size: 22, line: 28, weight: 500, width: 88 }
     })
 
     readonly property int space1: 4
@@ -120,6 +122,7 @@ QtObject {
     readonly property int icon: 16
     readonly property int tick: 12
     readonly property int standoffSize: 6
+    readonly property int pictogram: 26
     readonly property int durInstant: 80
     readonly property int durFast: 140
     readonly property int durBase: 220

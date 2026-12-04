@@ -1,0 +1,28 @@
+<!-- @dsCard group="Content" height=232 -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Pictogram — preview</title></head>
+<body style="margin:0;background:var(--background)">
+<div class="ap ap-stage" style="flex-direction:column;align-items:flex-start;gap:var(--space-4)">
+  <ul class="ap-pictograms" id="lit" style="--pictogram:40px"></ul>
+  <ul class="ap-pictograms" id="near" style="--pictogram:40px"></ul>
+  <ul class="ap-pictograms" id="off" style="--pictogram:40px"></ul>
+  <div class="ap-plate ap-free" style="width:260px">
+    <div class="ap-row"><span>Lives in development</span></div>
+    <ul class="ap-pictograms" id="row" style="margin:var(--space-1) 0 var(--space-2)"></ul>
+  </div>
+</div>
+<script>
+var names = ['management', 'clients', 'development', 'media', 'aperture', 'core', 'monitoring', 'dmz'];
+function row(id, lamp) {
+  document.getElementById(id).innerHTML = names.map(function (name) {
+    var state = typeof lamp === 'function' ? lamp(name) : lamp;
+    return '<li class="ap-pictogram" data-pictogram="' + name + '"' + (state ? ' data-lamp="' + state + '"' : '') + ' role="img" aria-label="' + name + (state ? ', ' + state : '') + '"></li>';
+  }).join('');
+}
+row('lit', 'lit'); row('near', 'near'); row('off', '');
+row('row', function (name) { return name === 'development' ? 'lit' : name === 'core' || name === 'monitoring' ? 'near' : ''; });
+Aperture.hydrate(document);
+</script>
+</body>
+</html>

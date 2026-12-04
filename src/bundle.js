@@ -1,9 +1,11 @@
-/* @ds-bundle: {"format": 4, "namespace": "Aperture", "components": [{"name": "Wall"}, {"name": "Desk"}, {"name": "Plate"}, {"name": "Window"}, {"name": "SmokedGlass"}, {"name": "Bar"}, {"name": "Greeting"}, {"name": "Core"}, {"name": "Row"}, {"name": "Mark"}, {"name": "Meter"}, {"name": "Lamps"}, {"name": "Button"}, {"name": "Field"}]} */
+/* @ds-bundle: {"format": 4, "namespace": "Aperture", "components": [{"name": "Wall"}, {"name": "Desk"}, {"name": "Plate"}, {"name": "Window"}, {"name": "SmokedGlass"}, {"name": "Bar"}, {"name": "Greeting"}, {"name": "Core"}, {"name": "Row"}, {"name": "Mark"}, {"name": "Meter"}, {"name": "Lamps"}, {"name": "Pictogram"}, {"name": "Sign"}, {"name": "Button"}, {"name": "Field"}]} */
 (function () {
   'use strict';
 
-  // The Lucide symbols (ISC licence) and the wall; the build writes both in from src/
+  // The Lucide symbols (ISC licence) and the wall; the build writes them in from src/
   var ICONS = __ICONS__;
+  // The pictograms, own drawings: each one filled path on a grid of 24
+  var PICTOGRAMS = __PICTOGRAMS__;
   var WALL = __WALL__;
 
   // The staff. The colour of a core is the token core-<id>.
@@ -32,6 +34,11 @@
   }
 
   /// A symbol by its Lucide name, as SVG text
+  /// SVG markup of a pictogram: one filled path in currentColor
+  function pictogram(name) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + (PICTOGRAMS[name] || '') + '"/></svg>';
+  }
+
   function icon(name) {
     return '<svg class="ap-icon" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
   }
@@ -179,6 +186,9 @@
       var list = root.querySelectorAll(selector);
       for (var n = 0; n < list.length; n++) fn(list[n]);
     };
+    each('[data-pictogram]', function (el) {
+      if (!el.firstChild) el.innerHTML = pictogram(el.getAttribute('data-pictogram'));
+    });
     each('[data-icon]', function (el) {
       if (!el.firstChild) el.innerHTML = icon(el.getAttribute('data-icon'));
     });
@@ -380,7 +390,7 @@
   }
 
   window.Aperture = {
-    hydrate: hydrate, icon: icon, mark: mark, core: core, set: set, wave: wave, wall: wall, enter: enter, place: place, build: build,
+    hydrate: hydrate, icon: icon, pictogram: pictogram, pictograms: Object.keys(PICTOGRAMS), mark: mark, core: core, set: set, wave: wave, wall: wall, enter: enter, place: place, build: build,
     expand: expand, collapse: collapse, dismiss: dismiss, reduced: reduced, cores: CORES, states: STATES, faces: FACES, icons: Object.keys(ICONS)
   };
 })();

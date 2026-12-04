@@ -1,6 +1,7 @@
 module Aperture
 singleton Ap 1.0 Ap.qml
 singleton Symbols 1.0 Symbols.qml
+singleton Pictograms 1.0 Pictograms.qml
 Type 1.0 Type.qml
 Symbol 1.0 Symbol.qml
 Shadow 1.0 Shadow.qml
@@ -15,6 +16,9 @@ Tick 1.0 Tick.qml
 Mark 1.0 Mark.qml
 Meter 1.0 Meter.qml
 Lamps 1.0 Lamps.qml
+Pictogram 1.0 Pictogram.qml
+PictogramRow 1.0 PictogramRow.qml
+Sign 1.0 Sign.qml
 Expand 1.0 Expand.qml
 SmokedGlass 1.0 SmokedGlass.qml
 Pill 1.0 Pill.qml

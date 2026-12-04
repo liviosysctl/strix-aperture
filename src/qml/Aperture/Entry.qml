@@ -12,9 +12,11 @@ Item {
     /// Set in mono before the text: a time, a host name, a number
     property string code
     property string text
-    /// At the right edge, smaller and muted; endCode sets it in mono
+    /// At the right edge, smaller and muted; endCode sets it in mono. With endWidth it keeps that
+    /// width, so what stands before it lines up from row to row.
     property string end
     property bool endCode: false
+    property int endWidth: 0
     /// The current row of its plate
     property bool now: false
     /// The last line of a plate, summing up
@@ -82,9 +84,13 @@ Item {
         Type {
             visible: root.end !== ""
             anchors.verticalCenter: parent.verticalCenter
+            width: Math.max(implicitWidth, root.endWidth)
+            horizontalAlignment: Text.AlignRight
             style: root.endCode ? "code" : "caption"
             text: root.end
             color: Ap.textMuted
         }
+        // A meter or lamps stand at the middle of the line
+        onChildrenChanged: { for (const child of children) child.anchors.verticalCenter = verticalCenter }
     }
 }
